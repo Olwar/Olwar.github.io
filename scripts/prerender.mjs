@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { render, fiHead } = await import(
+const { render, fiHead, courseHead } = await import(
   pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
 );
 
@@ -64,9 +64,66 @@ function finnishHead(html) {
   });
 }
 
+// Removes the one match of `pattern`. Like swap(), it stops the build when
+// the tag is missing or appears more than once.
+function drop(html, pattern) {
+  const count = html.match(new RegExp(pattern.source, "g"))?.length ?? 0;
+  if (count !== 1) throw new Error(`${pattern} matched ${count} times, not 1`);
+  return html.replace(pattern, "");
+}
+
+// The Finnish-only course waitlist page. It is not a translation of the
+// home page, so it has no hreflang links and its own structured data.
+function courseHeadHtml(html) {
+  const url = courseHead.url;
+  const meta = (attr, name) => new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*`);
+  const tags = [
+    [/(<html lang=")en/, "fi"],
+    [/(<title>)[^<]*/, courseHead.title],
+    [meta("name", "description"), courseHead.description],
+    [/(<link rel="canonical" href=")[^"]*/, url],
+    [meta("property", "og:type"), "website"],
+    [meta("property", "og:url"), url],
+    [meta("property", "og:title"), courseHead.title],
+    [meta("property", "og:description"), courseHead.description],
+    [meta("property", "og:image:alt"), courseHead.imageAlt],
+    [meta("property", "og:locale"), "fi_FI"],
+    [meta("name", "twitter:title"), courseHead.title],
+    [meta("name", "twitter:description"), courseHead.description],
+    [meta("name", "twitter:image:alt"), courseHead.imageAlt],
+    [/(<link rel="preload" href=")\/art\/ice\.gif/, "/art/workshop.gif"],
+    [/(<link rel="preload" href=")\/art\/ice\.png/, "/art/workshop.png"],
+  ];
+  for (const [pattern, value] of tags) html = swap(html, pattern, esc(value));
+  for (const pattern of [
+    /\s*<link rel="alternate" hreflang="en"[^>]*>/,
+    /\s*<link rel="alternate" hreflang="fi"[^>]*>/,
+    /\s*<link rel="alternate" hreflang="x-default"[^>]*>/,
+    /\s*<meta property="og:locale:alternate"[^>]*>/,
+    /\s*<meta property="profile:first_name"[^>]*>/,
+    /\s*<meta property="profile:last_name"[^>]*>/,
+  ])
+    html = drop(html, pattern);
+
+  const ld = /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/;
+  if (!ld.test(html)) throw new Error("ld+json not found in dist/index.html");
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "@id": `${url}#course`,
+    url,
+    name: "Opeta Claudelle työsi",
+    description: courseHead.description,
+    inLanguage: "fi",
+    provider: { "@id": "https://olliairola.com/#person", "@type": "Person", name: "Olli Airola", url: "https://olliairola.com/" },
+  };
+  return html.replace(ld, (_, open, _json, close) => open + JSON.stringify(data, null, 2) + close);
+}
+
 const pages = [
   { url: "/", file: "dist/index.html", html: template },
   { url: "/fi/", file: "dist/fi/index.html", html: finnishHead(template) },
+  { url: "/kurssi/", file: "dist/kurssi/index.html", html: courseHeadHtml(template) },
 ];
 
 for (const page of pages) {

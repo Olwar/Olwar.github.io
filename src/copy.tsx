@@ -405,3 +405,59 @@ export const fiHead = {
     "Psykologi ja AI Research Engineer. SocialHumanin tekijä, joka on myös ollut mukana kehittämässä mielenterveyttä tukevia tekoälytyökaluja.",
   imageAlt: "Olli Airola, psykologi ja AI Research Engineer",
 };
+
+/**
+ * The course waitlist page at /kurssi/. The course is in Finnish only, so
+ * this text has no English version and is not part of `Copy`.
+ */
+export const course = {
+  skip: "Siirry sisältöön",
+  home: "← Olli Airola",
+  kicker: "Uusi kurssi",
+  title: "Opeta Claudelle työsi",
+  subtitle: "Sitten se tekee sen puolestasi.",
+  lead: "Opetat kerran. Claude tekee sen siitä lähtien.",
+  body: "Valitset ensimmäisessä moduulissa yhden toistuvan tehtävän omasta työstäsi. Jokainen moduuli parantaa juuri sitä. Lopussa sinulla on toimiva työnkulku, jota käytät joka viikko.",
+  form: {
+    label: "Sähköpostiosoitteesi",
+    submit: "Liity odotuslistalle",
+    sending: "Lähetetään…",
+    privacy:
+      "Kuulet ensimmäisenä, kun kurssi aukeaa. Käytän osoitettasi vain tätä kurssia koskeviin viesteihin, ja voit pyytää sen poistoa milloin tahansa.",
+    done: "Kiitos! Olet odotuslistalla. Kerron sinulle, kun kurssi aukeaa.",
+    failed:
+      "Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen olli@olliairola.com.",
+    subject: "Uusi odotuslistalainen: Opeta Claudelle työsi",
+  },
+  learnHeading: "Kurssilla opit",
+  learn: [
+    { name: "Hyvä pyyntö", text: "Kysyt oikein, ja vastaus osuu kohdalleen." },
+    { name: "Research", lang: "en", text: "Claude tekee monta hakua ja kokoaa raportin lähteineen." },
+    { name: "Projects, Instructions ja muisti", text: "Claude tuntee aineistosi, ohjeesi ja tyylisi joka kerta." },
+    { name: "Connectors", lang: "en", text: "Claude lukee sähköpostisi, kalenterisi ja Google Driven." },
+    { name: "Artifacts", lang: "en", text: "Pienet sovellukset, dokumentit, esitykset ja taulukot suoraan keskustelusta." },
+    { name: "Excel, PowerPoint ja Chrome", text: "Claude työskentelee siellä, missä sinäkin." },
+    { name: "Skills", lang: "en", text: "Tallennat työtapasi, ja Claude käyttää sitä aina oikeassa kohdassa." },
+    { name: "Cowork", lang: "en", text: "Claude tekee monivaiheisen tehtävän koneellasi alusta loppuun." },
+    { name: "Ajastus ja silmukat", text: "Claude tekee tehtävän joka viikko ilman sinua." },
+  ] as { name: string; lang?: "en"; text: string }[],
+  factsHeading: "Kurssi lyhyesti",
+  facts: [
+    { value: "17", unit: "moduulia" },
+    { value: "9,5 h", unit: "omaan tahtiin" },
+    { value: "6 h", unit: "harjoituksia omalla tehtävälläsi" },
+    { value: "0", unit: "riviä koodia" },
+  ],
+  note: "Kurssi on suomeksi, ja käytät Clauden työpöytäsovellusta. Osa ominaisuuksista, esimerkiksi Research ja ajastetut tehtävät, vaatii maksullisen Claude-tilauksen.",
+  cta: "Haluatko mukaan ensimmäisten joukossa?",
+  backToTop: "Sivun alkuun ↑",
+};
+
+/** The <head> of /kurssi/. scripts/prerender.mjs writes it into dist/kurssi/index.html. */
+export const courseHead = {
+  url: "https://olliairola.com/kurssi/",
+  title: "Opeta Claudelle työsi – Olli Airolan kurssi",
+  description:
+    "Suomenkielinen kurssi, jolla opetat Claudelle yhden toistuvan työtehtäväsi. Sitten se tekee sen puolestasi. Liity odotuslistalle.",
+  imageAlt: "Olli Airola",
+};
