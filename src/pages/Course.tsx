@@ -158,9 +158,9 @@ const Course = () => (
           </SectionHeading>
           <dl className="grid grid-cols-1 gap-px border border-foreground bg-foreground min-[440px]:grid-cols-2 lg:grid-cols-4">
             {c.facts.map((f) => (
-              <div key={f.unit} className="flex flex-col-reverse bg-background p-6">
-                <dt className="label mt-2 min-h-[2.75em]">{f.unit}</dt>
-                <dd className="font-serif text-5xl">{f.value}</dd>
+              <div key={f.unit} className="flex flex-col-reverse justify-end bg-background p-6">
+                <dt className="label mt-3">{f.unit}</dt>
+                <dd className="font-serif text-[2rem] leading-tight">{f.value}</dd>
               </div>
             ))}
           </dl>

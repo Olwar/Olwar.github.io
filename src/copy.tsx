@@ -417,7 +417,7 @@ export const course = {
   title: "Opeta Claudelle työsi",
   subtitle: "Sitten se tekee sen puolestasi.",
   lead: "Opetat kerran. Claude tekee sen siitä lähtien.",
-  body: "Valitset ensimmäisessä moduulissa yhden toistuvan tehtävän omasta työstäsi. Jokainen moduuli parantaa juuri sitä. Lopussa sinulla on toimiva työnkulku, jota käytät joka viikko.",
+  body: "Harjoittelet koko ajan omalla työlläsi, ja lopussa Claude tekee sen puolestasi.",
   form: {
     label: "Sähköpostiosoitteesi",
     submit: "Liity odotuslistalle",
@@ -443,12 +443,12 @@ export const course = {
   ] as { name: string; lang?: "en"; text: string }[],
   factsHeading: "Kurssi lyhyesti",
   facts: [
-    { value: "17", unit: "moduulia" },
-    { value: "9,5 h", unit: "omaan tahtiin" },
-    { value: "6 h", unit: "harjoituksia omalla tehtävälläsi" },
-    { value: "0", unit: "riviä koodia" },
+    { value: "Suomeksi", unit: "videot ja harjoitukset" },
+    { value: "Omaan tahtiin", unit: "aloitat, kun sinulle sopii" },
+    { value: "Oma tehtäväsi", unit: "harjoittelet omalla työlläsi" },
+    { value: "Ei koodia", unit: "ohjelmointia ei tarvita" },
   ],
-  note: "Kurssi on suomeksi, ja käytät Clauden työpöytäsovellusta. Osa ominaisuuksista, esimerkiksi Research ja ajastetut tehtävät, vaatii maksullisen Claude-tilauksen.",
+  note: "Käytät Clauden työpöytäsovellusta. Osa ominaisuuksista, esimerkiksi Research ja ajastetut tehtävät, vaatii maksullisen Claude-tilauksen.",
   cta: "Haluatko mukaan ensimmäisten joukossa?",
   backToTop: "Sivun alkuun ↑",
 };
