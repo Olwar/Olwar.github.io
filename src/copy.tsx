@@ -157,7 +157,7 @@ const en: Copy = {
       jollido: {
         title: "Jollido",
         description:
-          "As CTO, building Jollido, a social anxiety app with an AI coach that helps you practice before real situations like meetings, parties, and dates. Built by psychologists. On Google Play, with iPhone coming soon.",
+          "As CTO, building Jollido, a social anxiety app with an AI coach that helps you practice before real situations like meetings, parties, and dates. Built by psychologists. Free to download on iOS and Android.",
       },
       ilma: {
         title: "Ilma",
@@ -321,7 +321,7 @@ const fi: Copy = {
       jollido: {
         title: "Jollido",
         description:
-          "Olen Jollidon CTO. Jollido on psykologien kehittämä sovellus, josta saat apua sosiaaliseen jännittämiseen: tekoälyvalmentajan kanssa voit harjoitella etukäteen jännittäviä tilanteita, kuten palavereja, juhlia ja treffejä. Ladattavissa Google Playsta, iPhonelle tulossa pian.",
+          "Olen Jollidon CTO. Jollido on psykologien kehittämä sovellus, josta saat apua sosiaaliseen jännittämiseen: tekoälyvalmentajan kanssa voit harjoitella etukäteen jännittäviä tilanteita, kuten palavereja, juhlia ja treffejä. Ladattavissa ilmaiseksi iOS:lle ja Androidille.",
       },
       ilma: {
         title: "Ilma",
