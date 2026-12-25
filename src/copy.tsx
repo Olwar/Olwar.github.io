@@ -212,7 +212,7 @@ const en: Copy = {
       futurePrediction: {
         title: "Future Prediction",
         description:
-          "Claude, an AI model, predicts what happens in 1 month, 3 months, 6 months, and 1 year. Each prediction has a chance in percent. On the date, the site shows if it came true.",
+          "Claude, an AI model, predicts what happens in the next month, the next year, and the next 10 years. Each prediction has a chance in percent. On the date, the site shows if it came true.",
       },
     },
   },
@@ -380,7 +380,7 @@ const fi: Copy = {
         title: "Future Prediction",
         lang: "en",
         description:
-          "Tekoälymalli Claude ennustaa, mitä tapahtuu kuukauden, kolmen kuukauden, puolen vuoden ja vuoden sisällä. Jokaiselle ennusteelle se antaa todennäköisyyden prosentteina. Kun määräpäivä koittaa, sivulta näkee, toteutuiko ennuste.",
+          "Tekoälymalli Claude ennustaa, mitä tapahtuu seuraavan kuukauden, vuoden ja kymmenen vuoden aikana. Jokaiselle ennusteelle se antaa todennäköisyyden prosentteina. Kun määräpäivä koittaa, sivulta näkee, toteutuiko ennuste.",
       },
     },
   },
