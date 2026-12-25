@@ -47,7 +47,8 @@ export type ProjectKey =
   | "apartments"
   | "soar"
   | "polymarket"
-  | "behaviourLab";
+  | "behaviourLab"
+  | "futurePrediction";
 export type ContactKey = "linkedin" | "instagram" | "tiktok" | "newsletter" | "github";
 
 export interface Copy {
@@ -207,6 +208,11 @@ const en: Copy = {
         title: "AI Behaviour Lab",
         description:
           "Experiments on how Claude, an AI model, behaves. Each experiment has one question, one chart, and one answer.",
+      },
+      futurePrediction: {
+        title: "Future Prediction",
+        description:
+          "Claude, an AI model, predicts what happens in 1 month, 3 months, 6 months, and 1 year. Each prediction has a chance in percent. On the date, the site shows if it came true.",
       },
     },
   },
@@ -369,6 +375,12 @@ const fi: Copy = {
         lang: "en",
         description:
           "Kokeita, joissa selvitetään, miten tekoälymalli Claude käyttäytyy. Jokaisessa kokeessa on yksi kysymys, yksi kaavio ja yksi vastaus.",
+      },
+      futurePrediction: {
+        title: "Future Prediction",
+        lang: "en",
+        description:
+          "Tekoälymalli Claude ennustaa, mitä tapahtuu kuukauden, kolmen kuukauden, puolen vuoden ja vuoden sisällä. Jokaiselle ennusteelle se antaa todennäköisyyden prosentteina. Kun määräpäivä koittaa, sivulta näkee, toteutuiko ennuste.",
       },
     },
   },
