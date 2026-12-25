@@ -34,7 +34,7 @@ const projects: Project[] = [
       { title: "What personality does Claude report on a personality test?", href: `${LAB}/personality` },
     ],
   },
-  { key: "futurePrediction", link: "https://future-prediction-sepia.vercel.app/", logo: "future-prediction" },
+  { key: "futurePrediction", link: "https://future.olliairola.com/", logo: "future-prediction" },
   { key: "parenting", link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/", logo: "mieli" },
   { key: "coach", link: "https://mieli.fi/paavalmentaja/", logo: "op" },
   { key: "apartments", link: "https://hsl-route-api.vercel.app/", logo: "asuntohaku" },
