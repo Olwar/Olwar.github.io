@@ -25,9 +25,9 @@ Email: olli@olliairola.com
 - [Sekasin-tekoälyapuri](https://mieli.fi/uutiset/sekasin-chat-hakee-tekoalysta-ratkaisuja-nuorten-mielenterveyskriisiin/): Mental health AI assistant for young people, built at Illusian Founder Office.
 - [Vanhemmuuden tekoälyapuri](https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/): 24/7 AI assistant for parents, made with MIELI ry, SOS-Lapsikylä, and the Finnish Red Cross.
 - [OP Päävalmentaja](https://mieli.fi/paavalmentaja/): AI tool that helps youth sports coaches support young athletes' mental well-being, made with MIELI ry and OP Pohjola.
-- [Asuntohaku – HSL-matka-ajat](https://hsl-route-api.vercel.app/): Apartment search tool that compares HSL public transport, bike, and car travel times from Oikotie listings.
-- [SOAR](https://paper-vision-bot.vercel.app/): Experiment where AI models trade crypto every day with paper money, with a dashboard of returns, win rates, and confidence intervals.
-- [Polymarket Dashboard](https://polymarket-prediction.vercel.app/): Experiment where an AI model bets on Polymarket prediction markets with paper money, with a dashboard that compares its predictions to the market odds and tracks every bet.
+- [Asuntohaku – HSL-matka-ajat](https://asuntohaku.olliairola.com/): Apartment search tool that compares HSL public transport, bike, and car travel times from Oikotie listings.
+- [SOAR](https://soar.olliairola.com/): Experiment where AI models trade crypto every day with paper money, with a dashboard of returns, win rates, and confidence intervals.
+- [Polymarket Dashboard](https://polymarket.olliairola.com/): Experiment where an AI model bets on Polymarket prediction markets with paper money, with a dashboard that compares its predictions to the market odds and tracks every bet.
 - [AI Behaviour Lab](https://lab.olliairola.com/): Experiments on how Claude, an AI model, behaves. Each experiment has one question, one chart, and one answer, with the method fixed and reviewed before the run.
 - [Future Prediction](https://future.olliairola.com/): Predictions about the future by Claude, an AI model, each with a chance in percent, for dates from 1 month to 10 years away. A stronger Claude model checks each prediction before it is locked, and the site shows if it came true.
 

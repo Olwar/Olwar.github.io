@@ -23,9 +23,9 @@ const projects: Project[] = [
   { key: "futurePrediction", link: "https://future.olliairola.com/", logo: "future-prediction" },
   { key: "parenting", link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/", logo: "mieli" },
   { key: "coach", link: "https://mieli.fi/paavalmentaja/", logo: "op" },
-  { key: "apartments", link: "https://hsl-route-api.vercel.app/", logo: "asuntohaku" },
-  { key: "soar", link: "https://paper-vision-bot.vercel.app/", logo: "soar" },
-  { key: "polymarket", link: "https://polymarket-prediction.vercel.app/", logo: "polymarket" },
+  { key: "apartments", link: "https://asuntohaku.olliairola.com/", logo: "asuntohaku" },
+  { key: "soar", link: "https://soar.olliairola.com/", logo: "soar" },
+  { key: "polymarket", link: "https://polymarket.olliairola.com/", logo: "polymarket" },
 ];
 
 const ProjectCard = ({
