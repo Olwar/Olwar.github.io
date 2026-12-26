@@ -7,11 +7,7 @@ interface Project {
   key: ProjectKey;
   link: string;
   logo: string;
-  /** Links to single pages of the project, under the description. The titles are English on both pages. */
-  pages?: { title: string; href: string }[];
 }
-
-const LAB = "https://lab.olliairola.com";
 
 const projects: Project[] = [
   { key: "socialhuman", link: "https://socialhuman.dev/", logo: "socialhuman" },
@@ -23,17 +19,7 @@ const projects: Project[] = [
     link: "https://mieli.fi/uutiset/sekasin-chat-hakee-tekoalysta-ratkaisuja-nuorten-mielenterveyskriisiin/",
     logo: "sekasin",
   },
-  {
-    key: "behaviourLab",
-    link: `${LAB}/`,
-    logo: "ai-behaviour-lab",
-    pages: [
-      { title: "Does Claude still pick its favourite if you lean the other way?", href: `${LAB}/aiopinion` },
-      { title: "Does Claude still suggest therapy when you ask it not to?", href: `${LAB}/aitherapy` },
-      { title: "Does Claude say “I don’t know”, or give a wrong answer?", href: `${LAB}/hallucination` },
-      { title: "What personality does Claude report on a personality test?", href: `${LAB}/personality` },
-    ],
-  },
+  { key: "behaviourLab", link: "https://lab.olliairola.com/", logo: "ai-behaviour-lab" },
   { key: "futurePrediction", link: "https://future.olliairola.com/", logo: "future-prediction" },
   { key: "parenting", link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/", logo: "mieli" },
   { key: "coach", link: "https://mieli.fi/paavalmentaja/", logo: "op" },
@@ -99,27 +85,6 @@ const ProjectCard = ({
       >
         {text.description}
       </p>
-      {project.pages && (
-        <ul lang="en" className={`mt-3 ${wide ? "md:col-start-2" : ""}`}>
-          {project.pages.map((page) => (
-            /* Above the link that covers the card (.stretched-link). */
-            <li key={page.href} className="relative z-10">
-              <a
-                href={page.href}
-                target="_blank"
-                rel="noopener"
-                className="ink-underline inline-block py-3 leading-snug"
-              >
-                {page.title}
-                <span className="sr-only" lang={lang}>
-                  {" "}
-                  {c.newTab}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
       <p
         className={`label mt-auto pt-6 ${wide ? "md:col-start-1 md:row-start-2 md:self-end" : ""}`}
         aria-hidden="true"
