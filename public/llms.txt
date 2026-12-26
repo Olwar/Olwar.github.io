@@ -26,8 +26,8 @@ Email: olli@olliairola.com
 - [Vanhemmuuden tekoälyapuri](https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/): 24/7 AI assistant for parents, made with MIELI ry, SOS-Lapsikylä, and the Finnish Red Cross.
 - [OP Päävalmentaja](https://mieli.fi/paavalmentaja/): AI tool that helps youth sports coaches support young athletes' mental well-being, made with MIELI ry and OP Pohjola.
 - [Asuntohaku – HSL-matka-ajat](https://asuntohaku.olliairola.com/): Apartment search tool that compares HSL public transport, bike, and car travel times from Oikotie listings.
-- [SOAR](https://soar.olliairola.com/): Experiment where AI models trade crypto every day with paper money, with a dashboard of returns, win rates, and confidence intervals.
-- [Polymarket Dashboard](https://polymarket.olliairola.com/): Experiment where an AI model bets on Polymarket prediction markets with paper money, with a dashboard that compares its predictions to the market odds and tracks every bet.
+- [SOAR](https://soar.olliairola.com/): Retired experiment where 25 AI models traded crypto, and later US stocks, with paper money. It ran from October 2025 to November 2026. The site shows the result of every bot.
+- [Polymarket Dashboard](https://polymarket.olliairola.com/): Retired experiment where an AI model bet on Polymarket prediction markets with paper money. The dashboard compares its predictions to the market odds and shows every bet.
 - [AI Behaviour Lab](https://lab.olliairola.com/): Experiments on how Claude, an AI model, behaves. Each experiment has one question, one chart, and one answer, with the method fixed and reviewed before the run.
 - [Future Prediction](https://future.olliairola.com/): Predictions about the future by Claude, an AI model, each with a chance in percent, for dates from 1 month to 10 years away. A stronger Claude model checks each prediction before it is locked, and the site shows if it came true.
 

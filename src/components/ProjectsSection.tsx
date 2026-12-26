@@ -7,6 +7,8 @@ interface Project {
   key: ProjectKey;
   link: string;
   logo: string;
+  /** The project has ended; the card shows a label under the title. */
+  retired?: boolean;
 }
 
 const projects: Project[] = [
@@ -24,8 +26,8 @@ const projects: Project[] = [
   { key: "parenting", link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/", logo: "mieli" },
   { key: "coach", link: "https://mieli.fi/paavalmentaja/", logo: "op" },
   { key: "apartments", link: "https://asuntohaku.olliairola.com/", logo: "asuntohaku" },
-  { key: "soar", link: "https://soar.olliairola.com/", logo: "soar" },
-  { key: "polymarket", link: "https://polymarket.olliairola.com/", logo: "polymarket" },
+  { key: "soar", link: "https://soar.olliairola.com/", logo: "soar", retired: true },
+  { key: "polymarket", link: "https://polymarket.olliairola.com/", logo: "polymarket", retired: true },
 ];
 
 const ProjectCard = ({
@@ -62,23 +64,30 @@ const ProjectCard = ({
           decoding="async"
           className="pixelated box-content h-14 w-14 shrink-0 border border-foreground"
         />
-        <h3
-          lang={text.lang}
-          className={`min-w-0 ${large ? "text-[1.75rem] sm:text-3xl md:text-[2.5rem]" : "text-2xl md:text-[1.75rem]"}`}
-        >
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="stretched-link"
+        <div className="min-w-0">
+          <h3
+            lang={text.lang}
+            className={large ? "text-[1.75rem] sm:text-3xl md:text-[2.5rem]" : "text-2xl md:text-[1.75rem]"}
           >
-            {text.title}
-            <span className="sr-only" lang={lang}>
-              {" "}
-              {c.newTab}
-            </span>
-          </a>
-        </h3>
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="stretched-link"
+            >
+              {text.title}
+              <span className="sr-only" lang={lang}>
+                {" "}
+                {c.newTab}
+              </span>
+            </a>
+          </h3>
+          {project.retired && (
+            <p className="label mt-1.5 w-fit border border-foreground px-1.5 py-0.5">
+              {c.projects.retired}
+            </p>
+          )}
+        </div>
       </div>
       <p
         className={`mt-5 leading-relaxed ${large ? "font-serif text-xl md:text-2xl md:leading-snug lg:text-[1.375rem]" : "md:text-[1.0625rem]"} ${wide ? "md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0" : ""}`}

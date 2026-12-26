@@ -60,7 +60,7 @@ export interface Copy {
   headings: Record<SectionId, string>;
   about: { body: ReactNode[]; portraitAlt: string };
   experience: Job[];
-  projects: { view: string; items: Record<ProjectKey, ProjectText> };
+  projects: { view: string; retired: string; items: Record<ProjectKey, ProjectText> };
   media: { read: string; listen: string; podcast: string };
   contact: {
     email: string;
@@ -149,6 +149,7 @@ const en: Copy = {
   ],
   projects: {
     view: "View project →",
+    retired: "Retired",
     items: {
       socialhuman: {
         title: "SocialHuman",
@@ -197,12 +198,12 @@ const en: Copy = {
       soar: {
         title: "SOAR",
         description:
-          "An experiment where AI models trade crypto every day with paper money. The dashboard shows their returns and win rates.",
+          "An experiment where 25 AI models traded crypto, and later US stocks, with paper money. It ran for 13 months and ended in November 2026. The site shows the result of every bot.",
       },
       polymarket: {
         title: "Polymarket Dashboard",
         description:
-          "An experiment where an AI model bets on Polymarket prediction markets with $1,000 of paper money. Every day it researches the markets with web search and financial data. The dashboard tracks every bet and its result.",
+          "An experiment where an AI model bet on Polymarket prediction markets with $1,000 of paper money. Every day it researched the markets with web search and financial data. The dashboard shows every bet and its result.",
       },
       behaviourLab: {
         title: "AI Behaviour Lab",
@@ -318,6 +319,7 @@ const fi: Copy = {
   ],
   projects: {
     view: "Katso projekti →",
+    retired: "Päättynyt",
     items: {
       socialhuman: {
         title: "SocialHuman",
@@ -362,13 +364,13 @@ const fi: Copy = {
       soar: {
         title: "SOAR",
         description:
-          "Kokeilu, jossa tekoälymallit käyvät joka päivä leikkirahalla kauppaa kryptovaluutoilla. Dashboardista näkee mallien tuotot ja voittoprosentit.",
+          "Kokeilu, jossa 25 tekoälymallia kävi leikkirahalla kauppaa ensin kryptovaluutoilla ja myöhemmin myös yhdysvaltalaisilla osakkeilla. Se kesti 13 kuukautta ja päättyi marraskuussa 2026. Sivulta näkee jokaisen mallin tuloksen.",
       },
       polymarket: {
         title: "Polymarket Dashboard",
         lang: "en",
         description:
-          "Kokeilu, jossa tekoälymalli lyö vetoa Polymarketin ennustemarkkinoilla 1\u00A0000 leikkidollarilla. Malli käy vetokohteet läpi joka päivä verkkohaun ja taloustietojen avulla. Dashboardista näkee jokaisen vedon ja sen tuloksen.",
+          "Kokeilu, jossa tekoälymalli löi vetoa Polymarketin ennustemarkkinoilla 1\u00A0000 leikkidollarilla. Malli kävi vetokohteet läpi joka päivä verkkohakujen ja taloustietojen avulla. Dashboardista näkee jokaisen vedon ja sen tuloksen.",
       },
       behaviourLab: {
         title: "AI Behaviour Lab",
