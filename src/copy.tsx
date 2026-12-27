@@ -1,4 +1,5 @@
 import { createContext, useContext, type ReactNode } from "react";
+import { EMAIL } from "./site-data";
 
 /**
  * All the text on the page, in English and Finnish. Both objects have the
@@ -460,7 +461,7 @@ export const course = {
       "Kuulet ensimmäisenä, kun kurssi aukeaa. Käytän osoitettasi vain tätä kurssia koskeviin viesteihin, ja voit pyytää sen poistoa milloin tahansa.",
     done: "Kiitos! Olet odotuslistalla. Kerron sinulle, kun kurssi aukeaa.",
     failed:
-      "Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen olli@olliairola.com.",
+      `Lähetys ei onnistunut. Yritä uudelleen tai kirjoita osoitteeseen ${EMAIL}.`,
     subject: "Uusi odotuslistalainen: Opeta Claudelle työsi",
   },
   learnHeading: "Kurssilla opit",

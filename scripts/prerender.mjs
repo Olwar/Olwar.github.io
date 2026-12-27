@@ -126,7 +126,8 @@ const content = (html) =>
 // The day the content of a page last changed, for the sitemap and the
 // structured data. The live site knows it: a page with the same content keeps
 // its date, and a page with new content gets the date of today. Search engines
-// use the dates only when they are true, so without the live site there are none.
+// use the dates only when they are true, so without the live site there are
+// none. A deploy without them would lose the old dates, so it stops instead.
 const live = async (url, tries = 3) => {
   try {
     const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
@@ -134,6 +135,7 @@ const live = async (url, tries = 3) => {
     return res.ok ? await res.text() : "";
   } catch (error) {
     if (tries === 1) throw error;
+    await new Promise((resolve) => setTimeout(resolve, 5000));
     return live(url, tries - 1);
   }
 };
@@ -147,6 +149,7 @@ async function lastChange(url, html) {
       return entry?.match(/<lastmod>([^<]+)/)?.[1];
     }
   } catch (error) {
+    if (process.env.CI) throw error;
     console.warn(`No date for ${url}: ${error.message}`);
     return undefined;
   }

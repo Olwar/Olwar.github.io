@@ -4,6 +4,7 @@
  * Playfair Display are variable fonts: one file has the weights 400 to 500.
  * Made with fontTools (varLib.instancer wght=400:500, then subset) from the
  * Google Fonts files. A letter outside Latin-1 needs a new subset.
+ * The arrows ← and → are not in the Google files and use a system font.
  */
 @font-face {
   font-family: "Inter";

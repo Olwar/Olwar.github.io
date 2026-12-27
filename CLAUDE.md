@@ -23,6 +23,7 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 - After a deploy, the workflow sends the pages with new content to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
 - The fonts are in `src/fonts/` and the CSS goes into each page, so nothing on another server blocks the first paint.
 - Structured data must match what the page shows. No ratings, no prices, no invented facts. The one exception is `otherProfiles` in `site-data.ts` (X, YouTube, Professio): they identify the owner in `sameAs` and `llms.txt`, but the page does not list them.
+- Google's tests call the app items (`MobileApplication`, `WebApplication`, `SoftwareApplication`) invalid, because they have no price and no rating. This is expected. Do not add a rating to repair it.
 - Keep one `WebSite` in the structured data of a page. Google takes the site name from it, and the build stops if there are more.
 
 ## The style: 1-bit ink on paper

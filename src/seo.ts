@@ -1,6 +1,6 @@
 import { createElement, Fragment, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { copy, courseHead, enHead, fiHead, type Lang, type ProjectKey } from "./copy";
+import { copy, course, courseHead, enHead, fiHead, type Lang, type ProjectKey } from "./copy";
 import { EMAIL, SITE, contactLinks, employers, mediaItems, otherProfiles, projects } from "./site-data";
 
 /**
@@ -51,8 +51,13 @@ const person = (lang: Lang) => ({
     lang === "fi"
       ? ["Tekoäly", "Psykologia", "Tekoäly mielenterveyden tukena", "Kielimallit", "Ohjelmistokehitys"]
       : ["Artificial intelligence", "Psychology", "AI in mental health", "Large language models", "Software development"],
-  // The newsletter is not a profile: it is a work, below.
-  sameAs: [...contactLinks.filter((l) => l.key !== "newsletter").map((l) => l.href), ...otherProfiles],
+  // The newsletter is not a profile: it is a work, below. jollido.app has its
+  // own @id for him, and the last link joins the two.
+  sameAs: [
+    ...contactLinks.filter((l) => l.key !== "newsletter").map((l) => l.href),
+    ...otherProfiles,
+    "https://jollido.app/about#olli-airola",
+  ],
 });
 
 const media = mediaItems.map((m) => ({
@@ -129,7 +134,7 @@ export const courseGraph = (modified?: string) => ({
       "@type": "Course",
       "@id": `${courseHead.url}#course`,
       url: courseHead.url,
-      name: "Opeta Claudelle työsi",
+      name: course.title,
       description: courseHead.description,
       inLanguage: "fi",
       provider: PERSON,
