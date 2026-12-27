@@ -144,12 +144,10 @@ export const llmsTxt = () => {
     const stores = p.stores ? ` App Store: ${p.stores[0]} Google Play: ${p.stores[1]}` : "";
     return `- [${title}](${p.link})${p.retired ? " (retired)" : ""}: ${description}${stores}`;
   });
-  const press = [...mediaItems]
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .map(
-      (m) =>
-        `- [${m.title}](${m.link}): ${m.source}${m.kind === "Podcast" ? " podcast" : ""}, ${m.date}${m.byOlli ? ", written by Olli Airola" : ""}`
-    );
+  const press = mediaItems.map(
+    (m) =>
+      `- [${m.title}](${m.link}): ${m.source}${m.kind === "Podcast" ? " podcast" : ""}, ${m.date}${m.byOlli ? ", written by Olli Airola" : ""}`
+  );
   return `# Olli Airola
 
 > Olli Airola (also known as TekoälyOlli) is a psychologist (M.Psych.) and AI research engineer based in Helsinki, Finland. He created SocialHuman, the human-only social network, is the CTO of Jollido, builds AI tools for mental health, and writes Tekoälyn Huipulla, one of the biggest AI newsletters in Finland.

@@ -130,6 +130,7 @@ export interface MediaItem {
   logo: string;
 }
 
+/** Newest first. */
 export const mediaItems: MediaItem[] = [
   {
     title: "Moni hakee mielenterveysapua tekoälyltä, mutta siinä on riskinsä",
@@ -138,6 +139,22 @@ export const mediaItems: MediaItem[] = [
     kind: "Article",
     date: "2026-07-23",
     logo: "apu",
+  },
+  {
+    title: "ChatGPT terapeuttina",
+    source: "Niinku asia on",
+    link: "https://podcasts.apple.com/fi/podcast/chatgpt-terapeuttina-olli-airola-pjk-111/id1464577586?i=1000714318245",
+    kind: "Podcast",
+    date: "2025-06-24",
+    logo: "niinku-asia-on",
+  },
+  {
+    title: "Tekoälyn huipulla: vieraana Olli Airola",
+    source: "AIka Hyvä Maailma",
+    link: "https://podcasts.apple.com/fi/podcast/016-teko%C3%A4lyn-huipulla-vieraana-olli-airola-teko%C3%A4lyolli/id1715699694?i=1000668616668",
+    kind: "Podcast",
+    date: "2024-09-06",
+    logo: "aika-hyva-maailma",
   },
   {
     title: "Tekoäly neuvoi toimittajaa laittamaan kynähameen töihin",
@@ -163,22 +180,6 @@ export const mediaItems: MediaItem[] = [
     date: "2023-08-31",
     byOlli: true,
     logo: "psykologilehti",
-  },
-  {
-    title: "ChatGPT terapeuttina",
-    source: "Niinku asia on",
-    link: "https://podcasts.apple.com/fi/podcast/chatgpt-terapeuttina-olli-airola-pjk-111/id1464577586?i=1000714318245",
-    kind: "Podcast",
-    date: "2025-06-24",
-    logo: "niinku-asia-on",
-  },
-  {
-    title: "Tekoälyn huipulla: vieraana Olli Airola",
-    source: "AIka Hyvä Maailma",
-    link: "https://podcasts.apple.com/fi/podcast/016-teko%C3%A4lyn-huipulla-vieraana-olli-airola-teko%C3%A4lyolli/id1715699694?i=1000668616668",
-    kind: "Podcast",
-    date: "2024-09-06",
-    logo: "aika-hyva-maailma",
   },
 ];
 

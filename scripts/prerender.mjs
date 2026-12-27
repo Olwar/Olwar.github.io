@@ -39,8 +39,11 @@ const template = fs
   .replace(/<link rel="stylesheet" crossorigin href="(\/assets\/[^"]+\.css)">/, (_, href) => {
     const css = fs.readFileSync(path.join(root, "dist", href), "utf8");
     return `<style>${css.trim()}</style>`;
-  });
+  })
+  // The page is complete without the script, so the fonts and the art go first.
+  .replace('<script type="module" crossorigin', '<script type="module" fetchpriority="low" crossorigin');
 if (/<link rel="stylesheet"/.test(template)) throw new Error("The CSS is not in the page");
+if (!template.includes('fetchpriority="low"')) throw new Error("The script tag did not match");
 const marker = '<div id="root"></div>';
 if (!template.includes(marker)) throw new Error(`${marker} not found in dist/index.html`);
 
