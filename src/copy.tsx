@@ -487,6 +487,16 @@ export const course = {
   backToTop: "Sivun alkuun ↑",
 };
 
+/** The 404 page: one page for both languages. */
+export const notFound = {
+  head: "Page not found — Olli Airola",
+  label: "Error 404",
+  title: "Page not found",
+  titleFi: "Sivua ei löytynyt",
+  home: "Front page",
+  homeFi: "Etusivulle",
+};
+
 /** The <head> texts of /kurssi/. */
 export const courseHead = {
   url: "https://olliairola.com/kurssi/",

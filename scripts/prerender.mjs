@@ -1,36 +1,14 @@
 // Writes the rendered pages into dist/ (English, Finnish, the course page and
 // the 404 page), so crawlers that do not run JavaScript (AI crawlers, link
 // previews) still see the full content. Also writes sitemap.xml and llms.txt.
-import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { render, enHead, fiHead, courseHead, homeGraph, courseGraph, llmsTxt } = await import(
+const { render, enHead, fiHead, courseHead, notFound, homeGraph, courseGraph, llmsTxt } = await import(
   pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
 );
-
-// The day the text of a page last changed, from git: the lines of one object
-// in copy.tsx, plus the other files that hold content. The sitemap and the
-// structured data tell it to search engines. The deploy needs the full git
-// history for it (fetch-depth: 0 in the workflow).
-const git = (...args) =>
-  execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1e8 }).trim().split("\n")[0];
-if (git("rev-parse", "--is-shallow-repository") === "true")
-  throw new Error("The git history is shallow, so the dates in the sitemap would be wrong");
-const changed = (objects, file) =>
-  [
-    ...objects.map((start) => git("log", "-s", "-n1", "--format=%cs", "-L", `/^${start}/,/^};/:src/copy.tsx`)),
-    git("log", "-n1", "--format=%cs", "--", file),
-  ]
-    .sort()
-    .at(-1);
-const modified = {
-  en: changed(["const en: Copy", "export const enHead"], "src/site-data.ts"),
-  fi: changed(["const fi: Copy", "export const fiHead"], "src/site-data.ts"),
-  course: changed(["export const course =", "export const courseHead"], "src/pages/Course.tsx"),
-};
 
 // The CSS goes into the page itself, so the first paint does not wait for a
 // second file.
@@ -110,12 +88,12 @@ function coursePage(html) {
   ])
     html = drop(html, pattern);
 
-  return withData(html, courseGraph(modified.course));
+  return html;
 }
 
 // GitHub Pages shows this page for each address that does not exist.
 function notFoundPage(html) {
-  html = swap(html, /(<title>)[^<]*/, "Page not found — Olli Airola");
+  html = swap(html, /(<title>)[^<]*/, esc(notFound.head));
   html = swap(html, /(<meta name="robots" content=")[^"]*/, "noindex");
   for (const pattern of [
     /\s*<meta\s+name="description"[^>]*>/,
@@ -131,37 +109,90 @@ function notFoundPage(html) {
   return html.replace(/\s*<meta\s+(property="(og|profile):|name="twitter:)[^>]*>/g, "");
 }
 
-const pages = [
-  { url: "/", file: "dist/index.html", html: withData(withHead(template, enHead), homeGraph("en", modified.en)) },
-  { url: "/fi/", file: "dist/fi/index.html", html: withData(withHead(template, fiHead), homeGraph("fi", modified.fi)) },
-  { url: "/kurssi/", file: "dist/kurssi/index.html", html: coursePage(template) },
-  { url: "/404", file: "dist/404.html", html: notFoundPage(template) },
-];
+// What a reader gets from a page: its title, description, text and links.
+// The year in the footer is not a change of the page.
+const content = (html) =>
+  [
+    html.match(/<title>[^<]*/)?.[0],
+    html.match(/<meta\s+name="description"\s+content="[^"]*/)?.[0].replace(/\s+/g, " "),
+    ...[...html.matchAll(/<a [^>]*?href="([^"]*)/g)].map((m) => m[1]),
+    html
+      .slice(html.indexOf('<div id="root">'))
+      .replace(/<!--.*?-->|<script[\s\S]*?<\/script>|© \d{4}/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " "),
+  ].join("\n");
 
-for (const page of pages) {
-  if (/content=""|href=""|json"><\/script>/.test(page.html)) throw new Error(`${page.url} has an empty tag in <head>`);
-  const file = path.join(root, page.file);
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(
-    file,
-    page.html.replace(marker, () => `<div id="root">${render(page.url)}</div>`)
-  );
-  console.log(`Prerendered ${file}`);
+// The day the content of a page last changed, for the sitemap and the
+// structured data. The live site knows it: a page with the same content keeps
+// its date, and a page with new content gets the date of today. Search engines
+// use the dates only when they are true, so without the live site there are none.
+const live = async (url, tries = 3) => {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+    if (!res.ok && res.status !== 404) throw new Error(`${url}: ${res.status}`);
+    return res.ok ? await res.text() : "";
+  } catch (error) {
+    if (tries === 1) throw error;
+    return live(url, tries - 1);
+  }
+};
+const today = new Date().toISOString().slice(0, 10);
+const changed = [];
+async function lastChange(url, html) {
+  try {
+    const [page, map] = await Promise.all([live(url), live("https://olliairola.com/sitemap.xml")]);
+    if (content(page) === content(html)) {
+      const entry = map.split("<url>").find((part) => part.includes(`<loc>${url}</loc>`));
+      return entry?.match(/<lastmod>([^<]+)/)?.[1];
+    }
+  } catch (error) {
+    console.warn(`No date for ${url}: ${error.message}`);
+    return undefined;
+  }
+  changed.push(url);
+  return today;
 }
 
-const home = ["en", "fi", "x-default"]
-  .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="https://olliairola.com/${l === "fi" ? "fi/" : ""}" />\n`)
+const write = (file, text) => {
+  fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+  fs.writeFileSync(path.join(root, file), text);
+  console.log(`Wrote ${file}`);
+};
+const withBody = (html, url) => html.replace(marker, () => `<div id="root">${render(url)}</div>`);
+
+const homeLinks = ["en", "fi", "x-default"]
+  .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${l === "fi" ? fiHead.url : enHead.url}" />\n`)
   .join("");
-const sitemap = [
-  ["https://olliairola.com/", home, modified.en],
-  ["https://olliairola.com/fi/", home, modified.fi],
-  [courseHead.url, "", modified.course],
-]
-  .map(([url, links, date]) => `  <url>\n    <loc>${url}</loc>\n${links}    <lastmod>${date}</lastmod>\n  </url>\n`)
-  .join("");
-fs.writeFileSync(
-  path.join(root, "dist/sitemap.xml"),
+const pages = [
+  { html: withHead(template, enHead), head: enHead, data: (date) => homeGraph("en", date), links: homeLinks },
+  { html: withHead(template, fiHead), head: fiHead, data: (date) => homeGraph("fi", date), links: homeLinks },
+  { html: coursePage(template), head: courseHead, data: courseGraph, links: "" },
+];
+
+let sitemap = "";
+for (const { html, head, data, links } of pages) {
+  const { pathname } = new URL(head.url);
+  const page = withBody(html, pathname);
+  const date = await lastChange(head.url, page);
+  const full = withData(page, data(date));
+  if (/content=""|href=""/.test(full)) throw new Error(`${pathname} has an empty tag in <head>`);
+  // Google takes the name of the site from this node, so there must be one.
+  if (full.match(/"@type":"WebSite"/g)?.length !== 1) throw new Error(`${pathname} must have one WebSite`);
+  write(`dist${pathname}index.html`, full);
+  sitemap += `  <url>\n    <loc>${head.url}</loc>\n${links}${date ? `    <lastmod>${date}</lastmod>\n` : ""}  </url>\n`;
+}
+write("dist/404.html", withBody(notFoundPage(template), "/404"));
+write(
+  "dist/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap}</urlset>\n`
 );
-fs.writeFileSync(path.join(root, "dist/llms.txt"), llmsTxt());
-console.log("Wrote sitemap.xml and llms.txt", modified);
+write("dist/llms.txt", llmsTxt());
+
+// The deploy sends this to IndexNow, which tells Bing, and the AI engines that
+// use Bing, to read the changed pages again. The key is public by design:
+// public/<key>.txt proves that the request comes from this site.
+const key = fs.readdirSync(path.join(root, "public")).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))?.slice(0, -4);
+if (!key) throw new Error("The IndexNow key file is not in public/");
+write("dist-ssr/indexnow.json", changed.length ? JSON.stringify({ host: "olliairola.com", key, urlList: changed }) : "");
+console.log("Changed pages:", changed.join(" ") || "none");

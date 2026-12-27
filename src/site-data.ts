@@ -16,11 +16,14 @@ export interface Project {
   logo: string;
   /** The project has ended; the card shows a label under the title. */
   retired?: boolean;
-  /** The schema.org type of the project. */
-  type: "MobileApplication" | "SoftwareApplication" | "WebSite" | "Periodical";
+  /**
+   * The schema.org type of the project. Never "WebSite": Google takes the name
+   * of this site from the one WebSite in the structured data.
+   */
+  type: "MobileApplication" | "SoftwareApplication" | "WebApplication" | "CreativeWork" | "Periodical";
   /**
    * schema.org: what Olli is to the project. "creator" and "author" are his
-   * own work or a product he founded; "contributor" is work in a client's team.
+   * own work; "contributor" is work that he does or did with others.
    */
   role: "creator" | "author" | "contributor";
   /** App stores, for the two phone apps. */
@@ -52,14 +55,14 @@ export const projects: Project[] = [
     link: "https://jollido.app/",
     logo: "jollido",
     type: "MobileApplication",
-    role: "creator",
+    role: "contributor",
     id: "https://jollido.app/#app",
     stores: [
       "https://apps.apple.com/app/id6827898947",
       "https://play.google.com/store/apps/details?id=com.mentalnext.socialnext",
     ],
   },
-  { key: "ilma", link: "https://ilma.io/", logo: "ilma", type: "WebSite", role: "creator" },
+  { key: "ilma", link: "https://ilma.io/", logo: "ilma", type: "WebApplication", role: "creator" },
   {
     key: "newsletter",
     link: "https://tekoalyolli.substack.com/",
@@ -80,7 +83,7 @@ export const projects: Project[] = [
     link: "https://lab.olliairola.com/",
     logo: "ai-behaviour-lab",
     id: "https://lab.olliairola.com/#website",
-    type: "WebSite",
+    type: "CreativeWork",
     role: "author",
   },
   {
@@ -88,7 +91,7 @@ export const projects: Project[] = [
     link: "https://future.olliairola.com/",
     logo: "future-prediction",
     id: "https://future.olliairola.com/#site",
-    type: "WebSite",
+    type: "CreativeWork",
     role: "creator",
   },
   {
@@ -109,7 +112,7 @@ export const projects: Project[] = [
     key: "apartments",
     link: "https://asuntohaku.olliairola.com/",
     logo: "asuntohaku",
-    type: "WebSite",
+    type: "WebApplication",
     role: "creator",
   },
   {
@@ -117,7 +120,7 @@ export const projects: Project[] = [
     link: "https://soar.olliairola.com/",
     logo: "soar",
     retired: true,
-    type: "WebSite",
+    type: "CreativeWork",
     role: "creator",
   },
   {
@@ -125,7 +128,7 @@ export const projects: Project[] = [
     link: "https://polymarket.olliairola.com/",
     logo: "polymarket",
     retired: true,
-    type: "WebSite",
+    type: "CreativeWork",
     role: "creator",
   },
 ];

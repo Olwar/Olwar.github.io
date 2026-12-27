@@ -24,9 +24,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          # The sitemap takes its dates from the git history
-          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -38,7 +35,7 @@ jobs:
         run: npm run build
       - name: List the changed pages
         id: indexnow
-        run: echo "body=$(node scripts/changed-pages.mjs)" >> "$GITHUB_OUTPUT"
+        run: echo "body=$(cat dist-ssr/indexnow.json)" >> "$GITHUB_OUTPUT"
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact

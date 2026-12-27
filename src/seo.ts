@@ -80,16 +80,15 @@ const works = (lang: Lang) =>
     name: workName(p.key, lang),
     description: copy[lang].projects.items[p.key].description,
     [p.role]: PERSON,
-    ...(p.type === "Periodical" && { inLanguage: "fi" }),
+    ...(p.type === "Periodical" && { inLanguage: "fi", alternateName: "Tekoälyn huipulla" }),
     ...(p.stores && {
       applicationCategory: p.key === "socialhuman" ? "SocialNetworkingApplication" : "HealthApplication",
       operatingSystem: "iOS, Android",
       installUrl: p.stores,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
     }),
   }));
 
-/** The structured data of the home page. `modified` is the day its text last changed. */
+/** The structured data of a home page. `modified` is the day its text last changed. */
 export const homeGraph = (lang: Lang, modified?: string) => ({
   "@context": "https://schema.org",
   "@graph": [

@@ -19,10 +19,11 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 ## Search engines and AI engines
 
 - `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The `<head>` texts are in `copy.tsx` (`enHead`, `fiHead`, `courseHead`); `index.html` has empty tags for them.
-- `scripts/prerender.mjs` also writes `sitemap.xml` and `404.html`. The dates (`lastmod`, `dateModified`) are the last commit that changed the text of that page, so a build needs the full git history.
-- After a deploy, the workflow sends the pages whose text changed to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
+- `scripts/prerender.mjs` also writes `sitemap.xml` and `404.html`. It compares each page with the live one: the same text and links keep the live date (`lastmod`, `dateModified`), new content gets the date of today.
+- After a deploy, the workflow sends the pages with new content to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
 - The fonts are in `src/fonts/` and the CSS goes into each page, so nothing on another server blocks the first paint.
-- Structured data must match what the page shows. No ratings, no invented facts.
+- Structured data must match what the page shows. No ratings, no prices, no invented facts. The one exception is `otherProfiles` in `site-data.ts` (X, YouTube, Professio): they identify the owner in `sameAs` and `llms.txt`, but the page does not list them.
+- Keep one `WebSite` in the structured data of a page. Google takes the site name from it, and the build stops if there are more.
 
 ## The style: 1-bit ink on paper
 
