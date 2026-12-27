@@ -1,5 +1,7 @@
-import { copy, courseHead, enHead, fiHead, type Lang } from "./copy";
-import { EMAIL, SITE, contactLinks, mediaItems, otherProfiles, projects } from "./site-data";
+import { createElement, Fragment, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { copy, courseHead, enHead, fiHead, type Lang, type ProjectKey } from "./copy";
+import { EMAIL, SITE, contactLinks, employers, mediaItems, otherProfiles, projects } from "./site-data";
 
 /**
  * What search engines and AI engines read: the structured data (schema.org)
@@ -9,8 +11,11 @@ import { EMAIL, SITE, contactLinks, mediaItems, otherProfiles, projects } from "
 const PERSON = { "@id": `${SITE}#person` };
 const WEBSITE = { "@id": `${SITE}#website` };
 
-export const pageUrl: Record<Lang, string> = { en: SITE, fi: `${SITE}fi/` };
-const head: Record<Lang, { title: string; description: string }> = { en: enHead, fi: fiHead };
+const head = { en: enHead, fi: fiHead };
+
+/** The jobs that go on today, with a company, from the Experience section. */
+const currentJobs = copy.en.experience.filter((j) => j.company && j.period.endsWith("Present"));
+if (!currentJobs.length) throw new Error("No current job in the Experience section");
 
 const website = {
   "@type": "WebSite",
@@ -33,11 +38,8 @@ const person = (lang: Lang) => ({
   image: ["1x1", "4x3", "16x9"].map((ratio) => `${SITE}olli-airola-${ratio}.jpg`),
   email: `mailto:${EMAIL}`,
   description: head[lang].description,
-  jobTitle: ["AI Research Engineer", "Chief Technology Officer", lang === "fi" ? "Psykologi" : "Psychologist"],
-  worksFor: [
-    { "@type": "Organization", name: "Jollido", url: "https://jollido.app/" },
-    { "@type": "Organization", name: "Illusian Founder Office" },
-  ],
+  jobTitle: [lang === "fi" ? "Psykologi" : "Psychologist", ...currentJobs.map((j) => j.role)],
+  worksFor: currentJobs.map((j) => ({ "@type": "Organization", name: j.company, ...employers[j.company!] })),
   hasCredential: {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "degree",
@@ -49,29 +51,33 @@ const person = (lang: Lang) => ({
     lang === "fi"
       ? ["Tekoäly", "Psykologia", "Tekoäly mielenterveyden tukena", "Kielimallit", "Ohjelmistokehitys"]
       : ["Artificial intelligence", "Psychology", "AI in mental health", "Large language models", "Software development"],
-  sameAs: [...contactLinks.map((l) => l.href), ...otherProfiles],
+  // The newsletter is not a profile: it is a work, below.
+  sameAs: [...contactLinks.filter((l) => l.key !== "newsletter").map((l) => l.href), ...otherProfiles],
 });
 
 const media = mediaItems.map((m) => ({
   "@type": m.kind === "Podcast" ? "PodcastEpisode" : m.byOlli ? "Article" : "NewsArticle",
   "@id": m.link,
   url: m.link,
-  [m.kind === "Podcast" ? "name" : "headline"]: m.title,
+  [m.kind === "Podcast" ? "name" : "headline"]: m.fullTitle ?? m.title,
   datePublished: m.date,
   inLanguage: "fi",
   ...(m.byOlli ? { author: PERSON } : { [m.kind === "Podcast" ? "actor" : "mentions"]: PERSON }),
   ...(m.kind === "Podcast"
     ? { partOfSeries: { "@type": "PodcastSeries", name: m.source } }
-    : { publisher: { "@type": "Organization", name: m.source.split(" ")[0] } }),
+    : { publisher: { "@type": "Organization", name: m.publisher } }),
 }));
+
+/** The newsletter has a Finnish name only; its English card says "AI Newsletter". */
+const workName = (key: ProjectKey, lang: Lang) =>
+  copy[key === "newsletter" ? "fi" : lang].projects.items[key].title;
 
 const works = (lang: Lang) =>
   projects.map((p) => ({
     "@type": p.type,
-    "@id": `${p.link}#project`,
-    url: p.link,
-    // The newsletter has a Finnish name only; its English card says "AI Newsletter".
-    name: copy[p.key === "newsletter" ? "fi" : lang].projects.items[p.key].title,
+    "@id": p.id ?? `${SITE}#${p.key}`,
+    ...(p.article ? { subjectOf: { "@type": "NewsArticle", url: p.link } } : { url: p.link }),
+    name: workName(p.key, lang),
     description: copy[lang].projects.items[p.key].description,
     [p.role]: PERSON,
     ...(p.type === "Periodical" && { inLanguage: "fi" }),
@@ -90,8 +96,8 @@ export const homeGraph = (lang: Lang, modified?: string) => ({
     website,
     {
       "@type": "ProfilePage",
-      "@id": `${pageUrl[lang]}#profile`,
-      url: pageUrl[lang],
+      "@id": `${head[lang].url}#profile`,
+      url: head[lang].url,
       name: head[lang].title,
       description: head[lang].description,
       inLanguage: lang,
@@ -133,6 +139,13 @@ export const courseGraph = (modified?: string) => ({
   ],
 });
 
+const plain = (node: ReactNode) =>
+  renderToStaticMarkup(createElement(Fragment, null, node))
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x27;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, "&");
+
 /** llms.txt: the English page as plain Markdown, for AI agents that ask for it. */
 export const llmsTxt = () => {
   const c = copy.en;
@@ -140,21 +153,25 @@ export const llmsTxt = () => {
     (j) => `- ${j.role}${j.company ? `, ${j.company}` : ""} (${j.period})${j.note ? `: ${j.note}` : ""}`
   );
   const work = projects.map((p) => {
-    const { title, description } = c.projects.items[p.key];
+    const { description } = c.projects.items[p.key];
     const stores = p.stores ? ` App Store: ${p.stores[0]} Google Play: ${p.stores[1]}` : "";
-    return `- [${title}](${p.link})${p.retired ? " (retired)" : ""}: ${description}${stores}`;
+    return `- [${workName(p.key, "en")}](${p.link})${p.retired ? " (retired)" : ""}: ${description}${stores}`;
   });
   const press = mediaItems.map(
     (m) =>
-      `- [${m.title}](${m.link}): ${m.source}${m.kind === "Podcast" ? " podcast" : ""}, ${m.date}${m.byOlli ? ", written by Olli Airola" : ""}`
+      `- [${m.fullTitle ?? m.title}](${m.link}): ${m.source}${m.kind === "Podcast" ? " podcast" : ""}, ${m.date}${m.byOlli ? ", written by Olli Airola" : ""}`
   );
   return `# Olli Airola
 
-> Olli Airola (also known as TekoälyOlli) is a psychologist (M.Psych.) and AI research engineer based in Helsinki, Finland. He created SocialHuman, the human-only social network, is the CTO of Jollido, builds AI tools for mental health, and writes Tekoälyn Huipulla, one of the biggest AI newsletters in Finland.
+> Olli Airola, also known as TekoälyOlli. ${enHead.description}
 
-- Website in English: ${pageUrl.en}
-- Website in Finnish: ${pageUrl.fi}
+- Website in English: ${enHead.url}
+- Website in Finnish: ${fiHead.url}
 - Email: ${EMAIL}
+
+## About, in his own words
+
+${c.about.body.map(plain).join("\n\n")}
 
 ## Experience
 

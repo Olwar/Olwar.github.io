@@ -19,17 +19,17 @@ const git = (...args) =>
   execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 1e8 }).trim().split("\n")[0];
 if (git("rev-parse", "--is-shallow-repository") === "true")
   throw new Error("The git history is shallow, so the dates in the sitemap would be wrong");
-const changed = (object, ...files) =>
+const changed = (objects, file) =>
   [
-    git("log", "-s", "-n1", "--format=%cs", "-L", `/^\\(export \\)\\{0,1\\}const ${object}\\b/,/^};/:src/copy.tsx`),
-    git("log", "-n1", "--format=%cs", "--", ...files),
+    ...objects.map((start) => git("log", "-s", "-n1", "--format=%cs", "-L", `/^${start}/,/^};/:src/copy.tsx`)),
+    git("log", "-n1", "--format=%cs", "--", file),
   ]
     .sort()
     .at(-1);
 const modified = {
-  en: changed("en", "src/site-data.ts"),
-  fi: changed("fi", "src/site-data.ts"),
-  course: changed("course", "src/pages/Course.tsx"),
+  en: changed(["const en: Copy", "export const enHead"], "src/site-data.ts"),
+  fi: changed(["const fi: Copy", "export const fiHead"], "src/site-data.ts"),
+  course: changed(["export const course =", "export const courseHead"], "src/pages/Course.tsx"),
 };
 
 // The CSS goes into the page itself, so the first paint does not wait for a
@@ -63,34 +63,26 @@ function swap(html, pattern, value) {
 const withData = (html, data) =>
   swap(html, /(<script type="application\/ld\+json">)/, JSON.stringify(data).replace(/</g, "\\u003c"));
 
-// index.html holds the English <head>; its text must be the same as enHead.
-function englishHead(html) {
-  for (const text of [enHead.title, enHead.description])
-    if (!html.includes(text)) throw new Error(`index.html does not have "${text}"`);
-  return withData(html, homeGraph("en", modified.en));
-}
-
-function finnishHead(html) {
-  const url = "https://olliairola.com/fi/";
+// Fills the <head> of index.html with the texts of one page.
+function withHead(html, head) {
   const meta = (attr, name) => new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*`);
   const tags = [
-    [/(<html lang=")en/, "fi"],
-    [/(<title>)[^<]*/, fiHead.title],
-    [meta("name", "description"), fiHead.description],
-    [/(<link rel="canonical" href=")[^"]*/, url],
-    [meta("property", "og:url"), url],
-    [meta("property", "og:title"), fiHead.title],
-    [meta("property", "og:description"), fiHead.ogDescription],
-    [meta("property", "og:image:alt"), fiHead.imageAlt],
-    [meta("property", "og:locale"), "fi_FI"],
-    [meta("property", "og:locale:alternate"), "en_US"],
-    [meta("name", "twitter:title"), fiHead.title],
-    [meta("name", "twitter:description"), fiHead.ogDescription],
-    [meta("name", "twitter:image:alt"), fiHead.imageAlt],
+    [/(<html lang=")en/, head.locale.slice(0, 2)],
+    [/(<title>)[^<]*/, head.title],
+    [meta("name", "description"), head.description],
+    [/(<link rel="canonical" href=")[^"]*/, head.url],
+    [meta("property", "og:url"), head.url],
+    [meta("property", "og:title"), head.title],
+    [meta("property", "og:description"), head.ogDescription ?? head.description],
+    [meta("property", "og:image:alt"), head.imageAlt],
+    [meta("property", "og:locale"), head.locale],
+    [meta("property", "og:locale:alternate"), head.locale === "fi_FI" ? "en_US" : "fi_FI"],
+    [meta("name", "twitter:title"), head.title],
+    [meta("name", "twitter:description"), head.ogDescription ?? head.description],
+    [meta("name", "twitter:image:alt"), head.imageAlt],
   ];
   for (const [pattern, value] of tags) html = swap(html, pattern, esc(value));
-
-  return withData(html, homeGraph("fi", modified.fi));
+  return html;
 }
 
 // Removes the one match of `pattern`. Like swap(), it stops the build when
@@ -103,27 +95,11 @@ function drop(html, pattern) {
 
 // The Finnish-only course waitlist page. It is not a translation of the
 // home page, so it has no hreflang links and its own structured data.
-function courseHeadHtml(html) {
-  const url = courseHead.url;
-  const meta = (attr, name) => new RegExp(`(<meta\\s+${attr}="${name}"\\s+content=")[^"]*`);
-  const tags = [
-    [/(<html lang=")en/, "fi"],
-    [/(<title>)[^<]*/, courseHead.title],
-    [meta("name", "description"), courseHead.description],
-    [/(<link rel="canonical" href=")[^"]*/, url],
-    [meta("property", "og:type"), "website"],
-    [meta("property", "og:url"), url],
-    [meta("property", "og:title"), courseHead.title],
-    [meta("property", "og:description"), courseHead.description],
-    [meta("property", "og:image:alt"), courseHead.imageAlt],
-    [meta("property", "og:locale"), "fi_FI"],
-    [meta("name", "twitter:title"), courseHead.title],
-    [meta("name", "twitter:description"), courseHead.description],
-    [meta("name", "twitter:image:alt"), courseHead.imageAlt],
-    [/(<link rel="preload" href=")\/art\/ice\.webp/, "/art/workshop.webp"],
-    [/(<link rel="preload" href=")\/art\/ice\.png/, "/art/workshop.png"],
-  ];
-  for (const [pattern, value] of tags) html = swap(html, pattern, esc(value));
+function coursePage(html) {
+  html = withHead(html, courseHead);
+  html = swap(html, /(<meta property="og:type" content=")[^"]*/, "website");
+  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.webp/, "/art/workshop.webp");
+  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.png/, "/art/workshop.png");
   for (const pattern of [
     /\s*<link rel="alternate" hreflang="en"[^>]*>/,
     /\s*<link rel="alternate" hreflang="fi"[^>]*>/,
@@ -138,7 +114,7 @@ function courseHeadHtml(html) {
 }
 
 // GitHub Pages shows this page for each address that does not exist.
-function notFoundHead(html) {
+function notFoundPage(html) {
   html = swap(html, /(<title>)[^<]*/, "Page not found — Olli Airola");
   html = swap(html, /(<meta name="robots" content=")[^"]*/, "noindex");
   for (const pattern of [
@@ -156,13 +132,14 @@ function notFoundHead(html) {
 }
 
 const pages = [
-  { url: "/", file: "dist/index.html", html: englishHead(template) },
-  { url: "/fi/", file: "dist/fi/index.html", html: finnishHead(template) },
-  { url: "/kurssi/", file: "dist/kurssi/index.html", html: courseHeadHtml(template) },
-  { url: "/404", file: "dist/404.html", html: notFoundHead(template) },
+  { url: "/", file: "dist/index.html", html: withData(withHead(template, enHead), homeGraph("en", modified.en)) },
+  { url: "/fi/", file: "dist/fi/index.html", html: withData(withHead(template, fiHead), homeGraph("fi", modified.fi)) },
+  { url: "/kurssi/", file: "dist/kurssi/index.html", html: coursePage(template) },
+  { url: "/404", file: "dist/404.html", html: notFoundPage(template) },
 ];
 
 for (const page of pages) {
+  if (/content=""|href=""|json"><\/script>/.test(page.html)) throw new Error(`${page.url} has an empty tag in <head>`);
   const file = path.join(root, page.file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(

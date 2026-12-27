@@ -29,6 +29,8 @@ interface Job {
 
 interface ProjectText {
   title: string;
+  /** Olli's part in the project. The card shows it before the description. */
+  mine?: string;
   description: string;
   /** The language of the title, when it is not the language of the page. */
   lang?: Lang;
@@ -160,8 +162,9 @@ const en: Copy = {
       },
       jollido: {
         title: "Jollido",
+        mine: "I'm the CTO of Jollido.",
         description:
-          "As CTO, building Jollido, a social anxiety app with an AI coach that helps you practice before real situations like meetings, parties, and dates. Built by psychologists. Free to download on iOS and Android.",
+          "A social anxiety app with an AI coach that helps you practice before real situations like meetings, parties, and dates. Built by psychologists. Free to download on iOS and Android.",
       },
       ilma: {
         title: "Ilma",
@@ -331,8 +334,9 @@ const fi: Copy = {
       },
       jollido: {
         title: "Jollido",
+        mine: "Olen Jollidon CTO.",
         description:
-          "Olen Jollidon CTO. Jollido on psykologien kehittämä sovellus, josta saat apua sosiaaliseen jännittämiseen: tekoälyvalmentajan kanssa voit harjoitella etukäteen jännittäviä tilanteita, kuten palavereja, juhlia ja treffejä. Ladattavissa ilmaiseksi iOS:lle ja Androidille.",
+          "Jollido on psykologien kehittämä sovellus, josta saat apua sosiaaliseen jännittämiseen: tekoälyvalmentajan kanssa voit harjoitella etukäteen jännittäviä tilanteita, kuten palavereja, juhlia ja treffejä. Ladattavissa ilmaiseksi iOS:lle ja Androidille.",
       },
       ilma: {
         title: "Ilma",
@@ -410,18 +414,24 @@ const fi: Copy = {
 
 export const copy: Record<Lang, Copy> = { en, fi };
 
-/** The title and the description of the English page. index.html has the same text. */
+/**
+ * The <head> texts of each page. scripts/prerender.mjs writes them into the
+ * empty tags of index.html.
+ */
 export const enHead = {
+  url: "https://olliairola.com/",
+  locale: "en_US",
   title: "Olli Airola — Psychologist & AI Research Engineer",
   description:
     "Finnish psychologist and AI research engineer in Helsinki. Creator of SocialHuman, CTO at Jollido, and writer of the Tekoälyn Huipulla AI newsletter.",
+  ogDescription:
+    "Psychologist and AI research engineer. Creator of SocialHuman, the human-only social network, and AI tools for mental health.",
+  imageAlt: "Olli Airola, psychologist and AI research engineer",
 };
 
-/**
- * The <head> of the Finnish page. scripts/prerender.mjs writes it over the
- * English values in index.html when it makes dist/fi/index.html.
- */
 export const fiHead = {
+  url: "https://olliairola.com/fi/",
+  locale: "fi_FI",
   title: "Olli Airola (TekoälyOlli) – psykologi & AI Research Engineer",
   description:
     "Helsinkiläinen psykologi ja AI Research Engineer. SocialHumanin tekijä, Jollidon CTO ja Tekoälyn Huipulla -uutiskirjeen kirjoittaja.",
@@ -477,9 +487,10 @@ export const course = {
   backToTop: "Sivun alkuun ↑",
 };
 
-/** The <head> of /kurssi/. scripts/prerender.mjs writes it into dist/kurssi/index.html. */
+/** The <head> texts of /kurssi/. */
 export const courseHead = {
   url: "https://olliairola.com/kurssi/",
+  locale: "fi_FI",
   title: "Opeta Claudelle työsi – Olli Airolan kurssi",
   description:
     "Suomenkielinen kurssi, jolla opetat Claudelle yhden toistuvan työtehtäväsi. Sitten se tekee sen puolestasi. Liity odotuslistalle.",

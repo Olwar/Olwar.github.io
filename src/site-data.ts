@@ -18,10 +18,20 @@ export interface Project {
   retired?: boolean;
   /** The schema.org type of the project. */
   type: "MobileApplication" | "SoftwareApplication" | "WebSite" | "Periodical";
-  /** schema.org: what Olli is to the project. Team projects get "contributor". */
+  /**
+   * schema.org: what Olli is to the project. "creator" and "author" are his
+   * own work or a product he founded; "contributor" is work in a client's team.
+   */
   role: "creator" | "author" | "contributor";
   /** App stores, for the two phone apps. */
   stores?: string[];
+  /**
+   * The schema.org @id that the project's own site uses, so both sites
+   * describe one thing. Without it the project gets an @id on this site.
+   */
+  id?: string;
+  /** `link` is a news article about the project, not the project itself. */
+  article?: boolean;
 }
 
 export const projects: Project[] = [
@@ -31,6 +41,7 @@ export const projects: Project[] = [
     logo: "socialhuman",
     type: "MobileApplication",
     role: "creator",
+    id: "https://socialhuman.dev/#app",
     stores: [
       "https://apps.apple.com/app/id6761835659",
       "https://play.google.com/store/apps/details?id=com.socialhuman.app",
@@ -42,6 +53,7 @@ export const projects: Project[] = [
     logo: "jollido",
     type: "MobileApplication",
     role: "creator",
+    id: "https://jollido.app/#app",
     stores: [
       "https://apps.apple.com/app/id6827898947",
       "https://play.google.com/store/apps/details?id=com.mentalnext.socialnext",
@@ -59,6 +71,7 @@ export const projects: Project[] = [
     key: "sekasin",
     link: "https://mieli.fi/uutiset/sekasin-chat-hakee-tekoalysta-ratkaisuja-nuorten-mielenterveyskriisiin/",
     logo: "sekasin",
+    article: true,
     type: "SoftwareApplication",
     role: "contributor",
   },
@@ -66,6 +79,7 @@ export const projects: Project[] = [
     key: "behaviourLab",
     link: "https://lab.olliairola.com/",
     logo: "ai-behaviour-lab",
+    id: "https://lab.olliairola.com/#website",
     type: "WebSite",
     role: "author",
   },
@@ -73,6 +87,7 @@ export const projects: Project[] = [
     key: "futurePrediction",
     link: "https://future.olliairola.com/",
     logo: "future-prediction",
+    id: "https://future.olliairola.com/#site",
     type: "WebSite",
     role: "creator",
   },
@@ -115,11 +130,20 @@ export const projects: Project[] = [
   },
 ];
 
+/** Employers on the page that have a site with an @id for the company. */
+export const employers: Record<string, { "@id": string; url: string }> = {
+  Jollido: { "@id": "https://jollido.app/#organization", url: "https://jollido.app/" },
+};
+
 export interface MediaItem {
-  /** Always Finnish, as published. */
+  /** The title on the page: the published one, or its first part when it is long. */
   title: string;
+  /** The full title from the publisher's page, when `title` is shorter. */
+  fullTitle?: string;
   /** The name of the paper or the show; podcasts get " podcast" after it. */
   source: string;
+  /** The publisher of an article. */
+  publisher?: string;
   link: string;
   kind: "Article" | "Podcast";
   /** The day it was published, from the publisher's own page. */
@@ -134,6 +158,9 @@ export interface MediaItem {
 export const mediaItems: MediaItem[] = [
   {
     title: "Moni hakee mielenterveysapua tekoälyltä, mutta siinä on riskinsä",
+    fullTitle:
+      "Moni hakee mielenterveysapua tekoälyltä, mutta siinä on riskinsä – ”Pahimmillaan tekoäly voi vahvistaa ajatusta, että ihmisen pitäisi tehdä itsemurha”",
+    publisher: "Apu",
     source: "Apu",
     link: "https://www.apu.fi/artikkelit/moni-hakee-mielenterveysapua-tekoalylta-mutta-siina-on-riskinsa",
     kind: "Article",
@@ -142,6 +169,7 @@ export const mediaItems: MediaItem[] = [
   },
   {
     title: "ChatGPT terapeuttina",
+    fullTitle: "ChatGPT terapeuttina | Olli Airola #pjk 111",
     source: "Niinku asia on",
     link: "https://podcasts.apple.com/fi/podcast/chatgpt-terapeuttina-olli-airola-pjk-111/id1464577586?i=1000714318245",
     kind: "Podcast",
@@ -150,6 +178,7 @@ export const mediaItems: MediaItem[] = [
   },
   {
     title: "Tekoälyn huipulla: vieraana Olli Airola",
+    fullTitle: "016 - Tekoälyn huipulla: vieraana Olli Airola (TekoälyOlli)",
     source: "AIka Hyvä Maailma",
     link: "https://podcasts.apple.com/fi/podcast/016-teko%C3%A4lyn-huipulla-vieraana-olli-airola-teko%C3%A4lyolli/id1715699694?i=1000668616668",
     kind: "Podcast",
@@ -158,6 +187,9 @@ export const mediaItems: MediaItem[] = [
   },
   {
     title: "Tekoäly neuvoi toimittajaa laittamaan kynähameen töihin",
+    fullTitle:
+      "Tekoäly neuvoi toimittajaa laittamaan kynähameen töihin – koneen ohjeistamasta työpäivästä tuli tuskainen",
+    publisher: "Yle",
     source: "Yle Kulttuuricocktail",
     link: "https://yle.fi/a/74-20083714",
     kind: "Article",
@@ -166,14 +198,18 @@ export const mediaItems: MediaItem[] = [
   },
   {
     title: "Toimittaja kokeili terapiaa, jossa terapeutti ei ole ihminen",
-    source: "Yle Kulttuuricocktail",
+    fullTitle:
+      "Toimittaja kokeili terapiaa, jossa terapeutti ei ole ihminen: tulokset hämääviä ja huolestuttavia",
+    publisher: "Yle",
+    source: "Yle",
     link: "https://yle.fi/a/74-20077840",
     kind: "Article",
     date: "2024-03-12",
     logo: "yle",
   },
   {
-    title: "Tekoäly ja psykologia: Vallankumouksellinen liitto",
+    title: "Tekoäly ja psykologia – vallankumouksellinen liitto?",
+    publisher: "Psykologilehti",
     source: "Psykologilehti",
     link: "https://psykologilehti.fi/tekoaly-ja-psykologia-vallankumouksellinen-liitto/",
     kind: "Article",

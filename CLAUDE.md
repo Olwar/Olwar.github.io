@@ -7,7 +7,7 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 
 ## Languages
 
-- Two pages: English at `/` and Finnish at `/fi/`. `scripts/prerender.mjs` writes both, and swaps the `<head>` of the Finnish one (`fiHead`). It stops the build if a tag in `index.html` does not match.
+- Two pages: English at `/` and Finnish at `/fi/`. `scripts/prerender.mjs` writes both, and fills the `<head>` (`enHead`, `fiHead`). It stops the build if a tag in `index.html` does not match.
 - **All page text is in `src/copy.tsx`**, in the objects `en` and `fi`. Add every new string to both. Links, logos and dates (projects, media, profiles) are in `src/site-data.ts`. Components hold only structure.
 - A script at the top of `index.html` sends a reader from `/` to `/fi/` when the first browser language is Finnish. The "Suomeksi" / "English" link in the masthead saves the choice (`localStorage` key `lang`), and the saved choice wins.
 - **The Finnish must read as if a Finn wrote it first** (the owner's bar is AAA). Do not mirror the English sentence. Use short sentences with one subject. Use no em dashes.
@@ -18,9 +18,9 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 
 ## Search engines and AI engines
 
-- `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The English `<head>` text is in `index.html` and in `enHead`; the build stops if they differ.
+- `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The `<head>` texts are in `copy.tsx` (`enHead`, `fiHead`, `courseHead`); `index.html` has empty tags for them.
 - `scripts/prerender.mjs` also writes `sitemap.xml` and `404.html`. The dates (`lastmod`, `dateModified`) are the last commit that changed the text of that page, so a build needs the full git history.
-- After a deploy, the workflow sends the changed pages to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
+- After a deploy, the workflow sends the pages whose text changed to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
 - The fonts are in `src/fonts/` and the CSS goes into each page, so nothing on another server blocks the first paint.
 - Structured data must match what the page shows. No ratings, no invented facts.
 

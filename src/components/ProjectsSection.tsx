@@ -65,6 +65,7 @@ const ProjectCard = ({
       <p
         className={`mt-5 leading-relaxed ${large ? "font-serif text-xl md:text-2xl md:leading-snug lg:text-[1.375rem]" : "md:text-[1.0625rem]"} ${wide ? "md:col-start-2 md:row-span-2 md:row-start-1 md:mt-0" : ""}`}
       >
+        {text.mine && `${text.mine} `}
         {text.description}
       </p>
       <p
