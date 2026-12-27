@@ -8,13 +8,21 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 ## Languages
 
 - Two pages: English at `/` and Finnish at `/fi/`. `scripts/prerender.mjs` writes both, and swaps the `<head>` of the Finnish one (`fiHead`). It stops the build if a tag in `index.html` does not match.
-- **All page text is in `src/copy.tsx`**, in the objects `en` and `fi`. Add every new string to both. Components hold only structure, links and logos.
+- **All page text is in `src/copy.tsx`**, in the objects `en` and `fi`. Add every new string to both. Links, logos and dates (projects, media, profiles) are in `src/site-data.ts`. Components hold only structure.
 - A script at the top of `index.html` sends a reader from `/` to `/fi/` when the first browser language is Finnish. The "Suomeksi" / "English" link in the masthead saves the choice (`localStorage` key `lang`), and the saved choice wins.
 - **The Finnish must read as if a Finn wrote it first** (the owner's bar is AAA). Do not mirror the English sentence. Use short sentences with one subject. Use no em dashes.
 - **Obvious English terms stay in English** (owner's rule): the job titles exactly as on the English page (`AI Research Engineer`, `Chief Technology Officer`, `Data & AI Consultant`, `CTO`), dashboard, take profit, stop loss, break-even. Mark them `lang="en"` (`Job.lang`, a `<span>` in a node).
 - Grade new Finnish blind: graders see only the Finnish lines (no English, no `copy.tsx`), framed as "find the machine-translated lines", with an old rejected line mixed in as a canary.
 - Finnish rules: decimal comma, `20 %`, en dash for ranges, `-podcast` style compounds, sentence-case headings. Put a soft hyphen (`­`) in a long compound that does not fit a card at 320 px. Write both as escapes, not as invisible characters.
 - Asset paths must stay absolute (`base: "/"` in `vite.config.ts`), or `/fi/` loses its CSS and JS.
+
+## Search engines and AI engines
+
+- `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The English `<head>` text is in `index.html` and in `enHead`; the build stops if they differ.
+- `scripts/prerender.mjs` also writes `sitemap.xml` and `404.html`. The dates (`lastmod`, `dateModified`) are the last commit that changed the text of that page, so a build needs the full git history.
+- After a deploy, the workflow sends the changed pages to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
+- The fonts are in `src/fonts/` and the CSS goes into each page, so nothing on another server blocks the first paint.
+- Structured data must match what the page shows. No ratings, no invented facts.
 
 ## The style: 1-bit ink on paper
 
@@ -38,7 +46,7 @@ The whole site looks like a 1-bit print: the same two colours as the owner's thr
 - **Playfair Display** (`font-serif`): headings, the hero line, captions (italic), large links.
 - **Inter** (`font-sans`): body text.
 - **JetBrains Mono** (`font-mono`): `.label`, the small uppercase tracked text for kickers, dates, nav links, button text, and "Fig. N".
-- The fonts load from the `<link>` in `index.html`. Text in Finnish gets `lang="fi"`.
+- The fonts load from `src/fonts.css`. Text in Finnish gets `lang="fi"`.
 
 ### Components and classes
 
@@ -65,7 +73,7 @@ The whole site looks like a 1-bit print: the same two colours as the owner's thr
 ### Art and logos
 
 - **Show 1-bit art at exactly its own pixel size** with `.pixelated` (`image-rendering: pixelated`), so one dot is one CSS pixel. Never scale it by a fraction and never rotate it: both make greys.
-- Sizes: plates 360 px (`public/art/*.gif`, stills in `*.png`), portrait 314 px, project logos 56 px (`public/art/logos/`), media logos 48 px (`public/art/media/`). Logos use `box-content` plus a 1 px ink border.
+- Sizes: plates 360 px (`public/art/*.webp`, the same frames as the `*.gif` fallback, stills in `*.png`), portrait 314 px, project logos 56 px (`public/art/logos/`), media logos 48 px (`public/art/media/`). Logos use `box-content` plus a 1 px ink border.
 - Narrow screens: below 440 px a plate is a full-width band (no side borders or shadow). Below 360 px it is 240 px on 3x screens (exactly 2 device px per dot) and smooth only on lower-density screens (`.art-fluid`, `.art-fluid-portrait`).
 - **Make new art or logos with `scripts/dither.sh`** (`<in> <out.png> <width> [height] [pre-filters] [mode]`). It writes only the two exact colours.
   - Photos and drawings: the default `dither` mode.
@@ -76,7 +84,7 @@ The whole site looks like a 1-bit print: the same two colours as the owner's thr
 
 ### Motion
 
-- The art GIFs play at 12 fps. **Readers who ask for reduced motion get stills** (the `<picture>` source in `Plate`) and no snow.
+- The art plays at 12 fps. Make the WebP from a new GIF with `gif2webp -m 6 -min_size <in.gif> -o <out.webp>` (lossless). **Readers who ask for reduced motion get stills** (the `<picture>` source in `Plate`) and no snow.
 - `src/components/Snow.tsx` draws ink snow down the whole page, behind everything (`#top` is `relative isolate`, the canvas is fixed at `-z-10`).
   - 12 fps, 2 or 3 px a frame, like the snow in Fig. 1. Flakes are never drawn over a line of text.
   - The canvas is CSS px with `pixelated` at whole pixel ratios, and screen px at fractional ratios (2.625x), so it never makes greys.

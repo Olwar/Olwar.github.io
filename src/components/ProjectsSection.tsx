@@ -1,34 +1,7 @@
 import React from "react";
 import { Plate, SectionHeading } from "./print";
-import { useCopy, useLang, type ProjectKey } from "@/copy";
-
-interface Project {
-  /** The key of the title and the description in copy.tsx. */
-  key: ProjectKey;
-  link: string;
-  logo: string;
-  /** The project has ended; the card shows a label under the title. */
-  retired?: boolean;
-}
-
-const projects: Project[] = [
-  { key: "socialhuman", link: "https://socialhuman.dev/", logo: "socialhuman" },
-  { key: "jollido", link: "https://jollido.app/", logo: "jollido" },
-  { key: "ilma", link: "https://ilma.io/", logo: "ilma" },
-  { key: "newsletter", link: "https://tekoalyolli.substack.com/", logo: "tekoalyn-huipulla" },
-  {
-    key: "sekasin",
-    link: "https://mieli.fi/uutiset/sekasin-chat-hakee-tekoalysta-ratkaisuja-nuorten-mielenterveyskriisiin/",
-    logo: "sekasin",
-  },
-  { key: "behaviourLab", link: "https://lab.olliairola.com/", logo: "ai-behaviour-lab" },
-  { key: "futurePrediction", link: "https://future.olliairola.com/", logo: "future-prediction" },
-  { key: "parenting", link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/", logo: "mieli" },
-  { key: "coach", link: "https://mieli.fi/paavalmentaja/", logo: "op" },
-  { key: "apartments", link: "https://asuntohaku.olliairola.com/", logo: "asuntohaku" },
-  { key: "soar", link: "https://soar.olliairola.com/", logo: "soar", retired: true },
-  { key: "polymarket", link: "https://polymarket.olliairola.com/", logo: "polymarket", retired: true },
-];
+import { useCopy, useLang } from "@/copy";
+import { projects, type Project } from "@/site-data";
 
 const ProjectCard = ({
   project,

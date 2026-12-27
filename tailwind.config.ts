@@ -7,6 +7,8 @@ export default {
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
     "./src/**/*.{ts,tsx}",
+    // Not in use on the site; without this their classes fill the CSS.
+    "!./src/components/ui/**",
   ],
   prefix: "",
   theme: {

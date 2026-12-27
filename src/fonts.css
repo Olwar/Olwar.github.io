@@ -1,4 +1,36 @@
-/* Typography system. The fonts load from the <link> in index.html. */
+/*
+ * The fonts are on this site (src/fonts, Latin subset, SIL Open Font
+ * License), so the first paint does not wait for another server. Inter and
+ * Playfair Display are variable fonts: one file has every weight.
+ */
+@font-face {
+  font-family: "Inter";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./fonts/inter.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("./fonts/playfair-display.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/playfair-display-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono.woff2") format("woff2");
+}
 
 /* Typography Scale */
 :root {

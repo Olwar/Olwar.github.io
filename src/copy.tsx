@@ -119,8 +119,10 @@ const en: Copy = {
     body: [
       <>
         I'm Olli Airola, a psychologist (M.Psych.) and AI research engineer
-        based in Helsinki, Finland. I created SocialHuman, the human-only
-        social network, and I build AI tools for mental health, such as{" "}
+        based in Helsinki, Finland. Online, I'm known as{" "}
+        <span lang="fi">TekoälyOlli</span>. I created SocialHuman, the
+        human-only social network, and I build AI tools for mental health, such
+        as{" "}
         <span lang="fi">Sekasin-tekoälyapuri</span>,{" "}
         <span lang="fi">Vanhemmuuden tekoälyapuri</span>, and{" "}
         <span lang="fi">OP Päävalmentaja</span>. I also write{" "}
@@ -169,7 +171,7 @@ const en: Copy = {
       newsletter: {
         title: "AI Newsletter",
         description:
-          "One of the biggest AI newsletters in Finland. Free and in Finnish, with the goal of making Finland the #1 country in AI knowledge.",
+          "Tekoälyn Huipulla is one of the biggest AI newsletters in Finland. Free and in Finnish, with the goal of making Finland the #1 country in AI knowledge.",
       },
       sekasin: {
         title: "Sekasin-tekoälyapuri",
@@ -288,7 +290,8 @@ const fi: Copy = {
     body: [
       <>
         Olen Olli Airola, helsinkiläinen psykologi (PsM) ja{" "}
-        <span lang="en">AI research engineer</span>. Kehitin
+        <span lang="en">AI research engineer</span>. Verkossa minut tunnetaan
+        TekoälyOllina. Kehitin
         SocialHuman-somepalvelun, jossa kaikki sisältö on oikeiden ihmisten
         tekemää. Olen
         myös ollut mukana kehittämässä mielenterveyttä tukevia
@@ -407,12 +410,19 @@ const fi: Copy = {
 
 export const copy: Record<Lang, Copy> = { en, fi };
 
+/** The title and the description of the English page. index.html has the same text. */
+export const enHead = {
+  title: "Olli Airola — Psychologist & AI Research Engineer",
+  description:
+    "Finnish psychologist and AI research engineer in Helsinki. Creator of SocialHuman, CTO at Jollido, and writer of the Tekoälyn Huipulla AI newsletter.",
+};
+
 /**
  * The <head> of the Finnish page. scripts/prerender.mjs writes it over the
  * English values in index.html when it makes dist/fi/index.html.
  */
 export const fiHead = {
-  title: "Olli Airola – psykologi & AI Research Engineer",
+  title: "Olli Airola (TekoälyOlli) – psykologi & AI Research Engineer",
   description:
     "Helsinkiläinen psykologi ja AI Research Engineer. SocialHumanin tekijä, Jollidon CTO ja Tekoälyn Huipulla -uutiskirjeen kirjoittaja.",
   ogDescription:

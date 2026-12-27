@@ -1,16 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SectionHeading } from "./print";
-import { useCopy, type ContactKey } from "@/copy";
-
-const EMAIL = "olli@olliairola.com";
-
-const links: { key: ContactKey; href: string }[] = [
-  { key: "linkedin", href: "https://www.linkedin.com/in/tekoalyolli/" },
-  { key: "instagram", href: "https://www.instagram.com/tekoalyolli/" },
-  { key: "tiktok", href: "https://www.tiktok.com/@tekoalyolli" },
-  { key: "newsletter", href: "https://tekoalyolli.substack.com/" },
-  { key: "github", href: "https://github.com/Olwar" },
-];
+import { useCopy } from "@/copy";
+import { EMAIL, contactLinks } from "@/site-data";
 
 const ContactSection = () => {
   const c = useCopy();
@@ -66,12 +57,12 @@ const ContactSection = () => {
         </div>
 
         <ul className="border-t border-foreground">
-          {links.map((link) => (
+          {contactLinks.map((link) => (
             <li key={link.key} className="border-b border-foreground">
               <a
                 href={link.href}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="-mx-3 flex items-center justify-between gap-6 px-3 py-5 transition-colors duration-150 hover:bg-foreground hover:text-background"
               >
                 <span>

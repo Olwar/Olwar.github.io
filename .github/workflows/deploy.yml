@@ -19,9 +19,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.body }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          # The sitemap takes its dates from the git history
+          fetch-depth: 0
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
@@ -31,6 +36,9 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: List the changed pages
+        id: indexnow
+        run: echo "body=$(node scripts/changed-pages.mjs)" >> "$GITHUB_OUTPUT"
       - name: Setup Pages
         uses: actions/configure-pages@v6
       - name: Upload artifact
@@ -48,3 +56,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+      - name: Tell Bing about the changed pages (IndexNow)
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          BODY: ${{ needs.build.outputs.indexnow }}
+        run: |
+          curl -sS --fail-with-body --retry 2 -w '%{http_code}\n' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "$BODY" https://api.indexnow.org/indexnow
