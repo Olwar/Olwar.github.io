@@ -144,7 +144,7 @@ const en: Copy = {
       period: "Oct 2023 — Present",
       note: "Software projects, AI consulting, lectures, and psychological assessments",
     },
-    { role: "Data & AI Consultant", company: "Codento Oy", period: "Apr 2023 — Oct 2023" },
+    { role: "Data & AI Engineer", company: "Codento Oy", period: "Apr 2023 — Oct 2023" },
     {
       role: "Psychologist",
       company: "Various Organizations",
@@ -316,7 +316,7 @@ const fi: Copy = {
       period: "10/2023 alkaen",
       note: "Ohjelmistoprojekteja, tekoälykonsultointia, luentoja ja psykologisia arviointeja",
     },
-    { role: "Data & AI Consultant", lang: "en", company: "Codento Oy", period: "4/2023–10/2023" },
+    { role: "Data & AI Engineer", lang: "en", company: "Codento Oy", period: "4/2023–10/2023" },
     {
       role: "Psykologi",
       company: "Useita työnantajia",
