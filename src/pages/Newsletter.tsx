@@ -12,8 +12,15 @@ const NewTab = () => <span className="sr-only"> {copy.fi.newTab}</span>;
 /**
  * Substack's own form, so each sign-up goes to the Substack list. Up to 160 px
  * of height it shows the form only; from 165 px it adds its title. Its text is
- * in English (Substack has no Finnish), so the Finnish help is above it. At
+ * in English (Substack has no Finnish), so the Finnish help is around it. At
  * 384 px of width its field lines up with the text of the card.
+ *
+ * The sandbox has no `allow-popups` on purpose. On submit, Substack opens
+ * about:blank in a new tab and sends it to its own page later. A reader in an
+ * Android in-app browser was left on the blank tab. Without the new tab, the
+ * form shows ✓ in its button, and `help` explains it. The sandbox also stops
+ * the legal links in the form, so the card has its own. `allow-modals` lets
+ * Substack say "confirm your email" (an alert).
  */
 const SignUp = () => (
   <div id="tilaa" className="dither-shadow max-w-xl scroll-mt-6">
@@ -23,11 +30,11 @@ const SignUp = () => (
       <iframe
         src={`${SUBSTACK}embed`}
         title={c.form.frameTitle}
+        sandbox="allow-forms allow-modals allow-same-origin allow-scripts"
         className="one-bit-frame mx-2 -mt-1 block h-[160px] w-[calc(100%-1rem)] max-w-[384px] border-0"
       />
-      <p className="border-t border-foreground px-5 pb-1 pt-4 text-sm leading-relaxed">
-        {c.form.note}
-        <br />
+      <p className="border-t border-foreground px-5 pt-4 leading-relaxed">{c.form.confirm}</p>
+      <p className="px-5 pt-2 leading-relaxed">
         {c.form.fallback}{" "}
         <a
           href={`${SUBSTACK}subscribe`}
@@ -37,7 +44,23 @@ const SignUp = () => (
           {c.form.fallbackLink}
           <NewTab />
         </a>
+        .
       </p>
+      <p className="border-t border-foreground px-5 pt-4 text-sm leading-relaxed">{c.form.note}</p>
+      <ul className="flex flex-wrap gap-x-5 px-5 pb-1 text-sm">
+        {c.form.legal.map((item) => (
+          <li key={item.link}>
+            <a
+              href={item.link}
+              {...newTab}
+              className="ink-underline inline-flex min-h-[44px] items-center"
+            >
+              {item.name}
+              <NewTab />
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 );

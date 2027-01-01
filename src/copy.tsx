@@ -519,13 +519,24 @@ export const newsletter = {
     heading: "Tilaa ilmaiseksi",
     help: (
       <>
-        Kirjoita sähköpostiosoitteesi ja paina <span lang="en">Subscribe</span>.
+        Kirjoita sähköpostiosoitteesi ja paina <span lang="en">Subscribe</span>. Kun
+        painikkeessa näkyy ✓, tilaus on vastaanotettu.
       </>
     ),
     frameTitle: "Uutiskirjeen tilauslomake (Substack)",
-    note: "Kirje lähetetään Substackin kautta. Voit perua tilauksen milloin tahansa.",
-    fallback: "Eikö lomake näy?",
-    fallbackLink: "Tilaa Substackissa",
+    confirm:
+      "Tarkista vielä, että osoite on oikein. Jos Substack pyytää sähköpostilla vahvistusta, tilaus alkaa vasta, kun avaat viestissä olevan linkin. Katso tarvittaessa myös roskapostikansiosta.",
+    fallback: "Jos ✓ ei tule näkyviin tai osoitteessa on virhe, lataa sivu uudelleen ja yritä uudestaan. Voit myös",
+    fallbackLink: "tilata Substackissa",
+    note: "Kirje lähetetään Substackin kautta. Voit perua tilauksen milloin tahansa. Tilaamalla hyväksyt Substackin ehdot:",
+    legal: [
+      { name: "Käyttöehdot", link: "https://substack.com/tos" },
+      { name: "Tietosuojakäytäntö", link: "https://substack.com/privacy" },
+      {
+        name: "Tietojen keruu",
+        link: "https://substack.com/ccpa#information-collection-notice-and-disclosures",
+      },
+    ],
   },
   insideHeading: "Mitä kirjeessä on",
   inside: [
