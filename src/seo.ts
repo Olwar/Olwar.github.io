@@ -1,7 +1,7 @@
 import { createElement, Fragment, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { copy, course, courseHead, enHead, fiHead, type Lang, type ProjectKey } from "./copy";
-import { EMAIL, SITE, contactLinks, employers, mediaItems, otherProfiles, projects } from "./site-data";
+import { copy, course, courseHead, enHead, fiHead, newsletter, newsletterHead, type Lang, type ProjectKey } from "./copy";
+import { EMAIL, SITE, SUBSTACK, contactLinks, employers, issues, mediaItems, otherProfiles, projects } from "./site-data";
 
 /**
  * What search engines and AI engines read: the structured data (schema.org)
@@ -81,7 +81,8 @@ const works = (lang: Lang) =>
   projects.map((p) => ({
     "@type": p.type,
     "@id": p.id ?? `${SITE}#${p.key}`,
-    ...(p.article ? { subjectOf: { "@type": "NewsArticle", url: p.link } } : { url: p.link }),
+    ...(p.article ? { subjectOf: { "@type": "NewsArticle", url: p.link } } : { url: p.page ? new URL(p.page, SITE).href : p.link }),
+    ...(p.page && { sameAs: p.link }),
     name: workName(p.key, lang),
     description: copy[lang].projects.items[p.key].description,
     [p.role]: PERSON,
@@ -143,6 +144,89 @@ export const courseGraph = (modified?: string) => ({
   ],
 });
 
+/**
+ * The newsletter page. The Periodical has the @id that the home pages use,
+ * so all pages describe one newsletter.
+ */
+export const newsletterGraph = (modified?: string) => {
+  const work = works("fi").find((w) => w["@type"] === "Periodical");
+  if (!work) throw new Error("The newsletter is not in the projects");
+  const periodical = { "@id": work["@id"] };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      website,
+      {
+        "@type": "WebPage",
+        "@id": `${newsletterHead.url}#page`,
+        url: newsletterHead.url,
+        name: newsletterHead.title,
+        description: newsletterHead.description,
+        inLanguage: "fi",
+        isPartOf: WEBSITE,
+        primaryImageOfPage: { "@type": "ImageObject", url: newsletterHead.image, width: 1200, height: 630 },
+        breadcrumb: { "@id": `${newsletterHead.url}#breadcrumb` },
+        mainEntity: periodical,
+        ...(modified && { dateModified: modified }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${newsletterHead.url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Olli Airola", item: fiHead.url },
+          { "@type": "ListItem", position: 2, name: newsletter.name, item: newsletterHead.url },
+        ],
+      },
+      {
+        ...work,
+        description: newsletter.lead,
+        author: PERSON,
+        publisher: PERSON,
+        isAccessibleForFree: true,
+        about: { "@type": "Thing", name: "Tekoäly", sameAs: "https://www.wikidata.org/wiki/Q11660" },
+        potentialAction: {
+          "@type": "SubscribeAction",
+          name: newsletter.ctaButton,
+          target: `${newsletterHead.url}#tilaa`,
+        },
+        hasPart: issues.map((issue) => ({
+          "@type": "Article",
+          "@id": issue.link,
+          url: issue.link,
+          headline: issue.title,
+          description: `${issue.stories} ${newsletter.tip} ${issue.tip}.`,
+          datePublished: issue.date,
+          inLanguage: "fi",
+          author: PERSON,
+          isPartOf: periodical,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${newsletterHead.url}#faq`,
+        inLanguage: "fi",
+        isPartOf: { "@id": `${newsletterHead.url}#page` },
+        mainEntity: newsletter.faq.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: plain(a) },
+        })),
+      },
+      // The facts about him on this page; the home page has the rest.
+      {
+        "@type": "Person",
+        ...PERSON,
+        name: "Olli Airola",
+        alternateName: "TekoälyOlli",
+        url: SITE,
+        jobTitle: person("fi").jobTitle,
+        worksFor: person("fi").worksFor,
+        sameAs: person("fi").sameAs,
+      },
+    ],
+  };
+};
+
 const plain = (node: ReactNode) =>
   renderToStaticMarkup(createElement(Fragment, null, node))
     .replace(/<[^>]+>/g, "")
@@ -159,7 +243,7 @@ export const llmsTxt = () => {
   const work = projects.map((p) => {
     const { description } = c.projects.items[p.key];
     const stores = p.stores ? ` App Store: ${p.stores[0]} Google Play: ${p.stores[1]}` : "";
-    return `- [${workName(p.key, "en")}](${p.link})${p.retired ? " (retired)" : ""}: ${description}${stores}`;
+    return `- [${workName(p.key, "en")}](${p.page ? new URL(p.page, SITE).href : p.link})${p.retired ? " (retired)" : ""}: ${description}${stores}`;
   });
   const press = mediaItems.map(
     (m) =>
@@ -171,6 +255,7 @@ export const llmsTxt = () => {
 
 - Website in English: ${enHead.url}
 - Website in Finnish: ${fiHead.url}
+- Newsletter (in Finnish, free): ${newsletterHead.url}
 - Email: ${EMAIL}
 
 ## About, in his own words
@@ -184,6 +269,17 @@ ${jobs.join("\n")}
 ## Projects
 
 ${work.join("\n")}
+
+## Newsletter: ${newsletter.name} (in Finnish)
+
+${newsletter.lead} ${plain(newsletter.body)}
+
+- Subscribe: ${newsletterHead.url}
+- All issues: ${SUBSTACK}archive
+
+${issues.map((i) => `- [${i.title}](${i.link}), ${i.date}: ${i.stories} ${newsletter.tip} ${i.tip}.`).join("\n")}
+
+${newsletter.faq.map(({ q, a }) => `**${q}** ${plain(a)}`).join("\n\n")}
 
 ## Media (in Finnish)
 

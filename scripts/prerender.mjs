@@ -1,12 +1,12 @@
-// Writes the rendered pages into dist/ (English, Finnish, the course page and
-// the 404 page), so crawlers that do not run JavaScript (AI crawlers, link
+// Writes the rendered pages into dist/ (English, Finnish, the course page, the
+// newsletter page and the 404 page), so crawlers that do not run JavaScript (AI crawlers, link
 // previews) still see the full content. Also writes sitemap.xml and llms.txt.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { render, enHead, fiHead, courseHead, notFound, homeGraph, courseGraph, llmsTxt } = await import(
+const { render, enHead, fiHead, courseHead, newsletterHead, notFound, homeGraph, courseGraph, newsletterGraph, llmsTxt } = await import(
   pathToFileURL(path.join(root, "dist-ssr/entry-server.js")).href
 );
 
@@ -71,13 +71,20 @@ function drop(html, pattern) {
   return html.replace(pattern, "");
 }
 
-// The Finnish-only course waitlist page. It is not a translation of the
-// home page, so it has no hreflang links and its own structured data.
-function coursePage(html) {
-  html = withHead(html, courseHead);
+// A page in Finnish only (the course, the newsletter). It is not a translation
+// of the home page, so it has no hreflang links and its own structured data.
+// `art` is the illustration at the top of the page.
+function finnishPage(html, head, art) {
+  html = withHead(html, head);
   html = swap(html, /(<meta property="og:type" content=")[^"]*/, "website");
-  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.webp/, "/art/workshop.webp");
-  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.png/, "/art/workshop.png");
+  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.webp/, `/art/${art}.webp`);
+  html = swap(html, /(<link rel="preload" href=")\/art\/ice\.png/, `/art/${art}.png`);
+  for (const origin of head.preconnect ?? [])
+    html = swap(html, /(<link rel="canonical" href="[^"]*" \/>)/, `\n    <link rel="preconnect" href="${origin}" />`);
+  if (head.image) {
+    html = swap(html, /(<meta property="og:image" content=")[^"]*/, head.image);
+    html = swap(html, /(<meta name="twitter:image" content=")[^"]*/, head.image);
+  }
   for (const pattern of [
     /\s*<link rel="alternate" hreflang="en"[^>]*>/,
     /\s*<link rel="alternate" hreflang="fi"[^>]*>/,
@@ -118,7 +125,8 @@ const content = (html) =>
     ...[...html.matchAll(/<a [^>]*?href="([^"]*)/g)].map((m) => m[1]),
     html
       .slice(html.indexOf('<div id="root">'))
-      .replace(/<!--.*?-->|<script[\s\S]*?<\/script>|© \d{4}/g, "")
+      .replace(/<!--.*?-->|<script[\s\S]*?<\/script>/g, "")
+      .replace(/© \d{4}/g, "")
       .replace(/<[^>]+>/g, " ")
       .replace(/\s+/g, " "),
   ].join("\n");
@@ -170,7 +178,8 @@ const homeLinks = ["en", "fi", "x-default"]
 const pages = [
   { html: withHead(template, enHead), head: enHead, data: (date) => homeGraph("en", date), links: homeLinks },
   { html: withHead(template, fiHead), head: fiHead, data: (date) => homeGraph("fi", date), links: homeLinks },
-  { html: coursePage(template), head: courseHead, data: courseGraph, links: "" },
+  { html: finnishPage(template, courseHead, "workshop"), head: courseHead, data: courseGraph, links: "" },
+  { html: finnishPage(template, newsletterHead, "patient"), head: newsletterHead, data: newsletterGraph, links: "" },
 ];
 
 let sitemap = "";

@@ -60,9 +60,8 @@ const ContactSection = () => {
           {contactLinks.map((link) => (
             <li key={link.key} className="border-b border-foreground">
               <a
-                href={link.href}
-                target="_blank"
-                rel="me noopener noreferrer"
+                href={link.page ?? link.href}
+                {...(!link.page && { target: "_blank", rel: "me noopener noreferrer" })}
                 className="-mx-3 flex items-center justify-between gap-6 px-3 py-5 transition-colors duration-150 hover:bg-foreground hover:text-background"
               >
                 <span>
@@ -76,7 +75,7 @@ const ContactSection = () => {
                 <span className="shrink-0 text-2xl" aria-hidden="true">
                   →
                 </span>
-                <span className="sr-only"> {c.newTab}</span>
+                {!link.page && <span className="sr-only"> {c.newTab}</span>}
               </a>
             </li>
           ))}

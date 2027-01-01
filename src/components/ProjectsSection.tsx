@@ -43,16 +43,17 @@ const ProjectCard = ({
             className={large ? "text-[1.75rem] sm:text-3xl md:text-[2.5rem]" : "text-2xl md:text-[1.75rem]"}
           >
             <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={project.page ?? project.link}
+              {...(!project.page && { target: "_blank", rel: "noopener noreferrer" })}
               className="stretched-link"
             >
               {text.title}
-              <span className="sr-only" lang={lang}>
-                {" "}
-                {c.newTab}
-              </span>
+              {!project.page && (
+                <span className="sr-only" lang={lang}>
+                  {" "}
+                  {c.newTab}
+                </span>
+              )}
             </a>
           </h3>
           {project.retired && (

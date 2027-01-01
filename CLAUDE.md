@@ -9,6 +9,7 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 
 - Two pages: English at `/` and Finnish at `/fi/`. `scripts/prerender.mjs` writes both, and fills the `<head>` (`enHead`, `fiHead`). It stops the build if a tag in `index.html` does not match.
 - **All page text is in `src/copy.tsx`**, in the objects `en` and `fi`. Add every new string to both. Links, logos and dates (projects, media, profiles) are in `src/site-data.ts`. Components hold only structure.
+- Two more pages are in Finnish only (frame: `src/components/FinnishPage.tsx`): the course waitlist at `/kurssi/` (`course`) and the newsletter at `/uutiskirje/` (`newsletter`). The newsletter is the owner's main marketing channel, so its card and its contact link go to `/uutiskirje/` (`page` in `site-data.ts`), not to Substack.
 - A script at the top of `index.html` sends a reader from `/` to `/fi/` when the first browser language is Finnish. The "Suomeksi" / "English" link in the masthead saves the choice (`localStorage` key `lang`), and the saved choice wins.
 - **The Finnish must read as if a Finn wrote it first** (the owner's bar is AAA). Do not mirror the English sentence. Use short sentences with one subject. Use no em dashes.
 - **Obvious English terms stay in English** (owner's rule): the job titles exactly as on the English page (`AI Research Engineer`, `Chief Technology Officer`, `Data & AI Engineer`, `CTO`), dashboard, take profit, stop loss, break-even. Mark them `lang="en"` (`Job.lang`, a `<span>` in a node).
@@ -18,13 +19,21 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 
 ## Search engines and AI engines
 
-- `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The `<head>` texts are in `copy.tsx` (`enHead`, `fiHead`, `courseHead`); `index.html` has empty tags for them.
+- `src/seo.ts` makes the structured data (schema.org) and `llms.txt` from `copy.tsx` and `site-data.ts`. Do not write them by hand. The `<head>` texts are in `copy.tsx` (`enHead`, `fiHead`, `courseHead`, `newsletterHead`); `index.html` has empty tags for them.
 - `scripts/prerender.mjs` also writes `sitemap.xml` and `404.html`. It compares each page with the live one: the same text and links keep the live date (`lastmod`, `dateModified`), new content gets the date of today.
 - After a deploy, the workflow sends the pages with new content to IndexNow (Bing). The key is the file `public/<32 hex>.txt`.
 - The fonts are in `src/fonts/` and the CSS goes into each page, so nothing on another server blocks the first paint.
 - Structured data must match what the page shows. No ratings, no prices, no invented facts. The one exception is `otherProfiles` in `site-data.ts` (X, YouTube, Professio): they identify the owner in `sameAs` and `llms.txt`, but the page does not list them.
 - Google's tests call the app items (`MobileApplication`, `WebApplication`, `SoftwareApplication`) invalid, because they have no price and no rating. This is expected. Do not add a rating to repair it.
 - Keep one `WebSite` in the structured data of a page. Google takes the site name from it, and the build stops if there are more.
+
+### The newsletter page
+
+- The sign-up form is Substack's own embed (`https://tekoalyolli.substack.com/embed`), so sign-ups go to the Substack list. Its text is in English: Substack has no Finnish. Up to 160 px of height it shows the form only. `.one-bit-frame` makes it ink on paper: check it after a change, because Substack can change its colours.
+- To see the embed in Playwright at 2x or 3x, start Chrome with `--disable-site-isolation-trials --disable-features=IsolateOrigins,site-per-process`. Without them the screenshot draws it in the wrong place; a real browser does not.
+- The issues it shows are a selection: `issues` in `site-data.ts`. The structured data and `llms.txt` read the same list. Put a new one at the top now and then, with facts from the issue itself.
+- The sign-up field must be on the first screen of a phone (390 x 664) and of a laptop (1440 x 780).
+- The share image is `public/og-uutiskirje.png` (1200 x 630).
 
 ## The style: 1-bit ink on paper
 

@@ -7,6 +7,9 @@ import type { ContactKey, ProjectKey } from "./copy";
  */
 export const SITE = "https://olliairola.com/";
 export const EMAIL = "olli@olliairola.com";
+/** The newsletter: where it is sent from, and its page on this site. */
+export const SUBSTACK = "https://tekoalyolli.substack.com/";
+const NEWSLETTER_PAGE = "/uutiskirje/";
 
 export interface Project {
   /** The key of the title and the description in copy.tsx. */
@@ -33,6 +36,8 @@ export interface Project {
    * describe one thing. Without it the project gets an @id on this site.
    */
   id?: string;
+  /** The page about the project on this site. The card links to it, not to `link`. */
+  page?: string;
   /** `link` is a news article about the project, not the project itself. */
   article?: boolean;
 }
@@ -65,7 +70,8 @@ export const projects: Project[] = [
   { key: "ilma", link: "https://ilma.io/", logo: "ilma", type: "WebApplication", role: "creator" },
   {
     key: "newsletter",
-    link: "https://tekoalyolli.substack.com/",
+    link: SUBSTACK,
+    page: NEWSLETTER_PAGE,
     logo: "tekoalyn-huipulla",
     type: "Periodical",
     role: "author",
@@ -222,13 +228,55 @@ export const mediaItems: MediaItem[] = [
   },
 ];
 
-export const contactLinks: { key: ContactKey; href: string }[] = [
+export const contactLinks: { key: ContactKey; href: string; page?: string }[] = [
   { key: "linkedin", href: "https://www.linkedin.com/in/tekoalyolli/" },
   { key: "instagram", href: "https://www.instagram.com/tekoalyolli/" },
   { key: "tiktok", href: "https://www.tiktok.com/@tekoalyolli" },
-  { key: "newsletter", href: "https://tekoalyolli.substack.com/" },
+  { key: "newsletter", href: SUBSTACK, page: NEWSLETTER_PAGE },
   { key: "github", href: "https://github.com/Olwar" },
 ];
+
+/**
+ * A selection of issues for /uutiskirje/, newest first. `stories` are the three
+ * main stories of the issue and `tip` is its tip of the week.
+ */
+export const issues = [
+  {
+    title: "OpenAI:n uusin malli vain kutsutuille",
+    tip: "Tee oma 3D-malli yhdellä pyynnöllä",
+    stories: "OpenAI:n Skydive ohjaa tietokonetta puheella, Claude lakkaa auttamasta kielimallien kehittäjiä, ja GPT-Adan saavat vain valitut.",
+    slug: "openain-uusin-malli-vain-kutsutuille",
+    date: "2026-12-22",
+  },
+  {
+    title: "OpenAI:n GPT-6.2 sai tylyn vastaanoton",
+    tip: "Opeta Claudelle oma työtapasi skillillä",
+    stories: "Anthropic keräsi listautumisannissa 81 miljardia dollaria, Google julkaisi Gemini 4 Neonin, ja testaajat kritisoivat OpenAI:n uusia malleja.",
+    slug: "openain-gpt-62-sai-tylyn-vastaanoton",
+    date: "2026-11-22",
+  },
+  {
+    title: "Yhdysvaltain äänestäjät kääntyivät datakeskuksia vastaan",
+    tip: "Etsi työpaikka ja valmistaudu haastatteluun tekoälyn avulla",
+    stories: "Äänestäjät kannattivat datakeskusten rajoittamista, Googlen satelliitin tekoäly vastasi kehotteeseen avaruudesta, ja Anthropicin kehitystyö nopeutui.",
+    slug: "yhdysvaltain-aanestajat-kaantyivat",
+    date: "2026-11-08",
+  },
+  {
+    title: "Tekoäly löysi aukot, hyökkääjät tulivat perässä",
+    tip: "Suojaa itsesi ja perheesi tekoälyhyökkäyksiltä",
+    stories: "Tekoäly auttoi löytämään PHP:stä kaksi kriittistä haavoittuvuutta, Anthropic esitteli Claude Duetin, ja tietoturva-alalla oli poikkeuksellisen raskas viikko.",
+    slug: "yhden-hakkerin-tekoalyagentit-murtautuivat",
+    date: "2026-10-25",
+  },
+  {
+    title: "Anthropic avasi uhkaraportin: kiinalaiset labrat myivät Claudea omana mallinaan",
+    tip: "Selvitä, missä brändisi näkyy tekoälyhaussa",
+    stories: "Anthropic kertoi, miten Claudea on käytetty väärin. Yhtiön tutkija erosi ja varoitti tekoälyn kilpavarustelusta, ja OpenAI väitti ratkaisseensa Navier–Stokes-ongelman.",
+    slug: "anthropic-avasi-uhkaraportin-kiinalaiset",
+    date: "2026-09-13",
+  },
+].map((issue) => ({ ...issue, link: `${SUBSTACK}p/${issue.slug}` }));
 
 /** Olli's other public profiles, for the structured data only. */
 export const otherProfiles = [

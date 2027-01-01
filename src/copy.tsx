@@ -129,7 +129,10 @@ const en: Copy = {
         <span lang="fi">Sekasin-tekoälyapuri</span>,{" "}
         <span lang="fi">Vanhemmuuden tekoälyapuri</span>, and{" "}
         <span lang="fi">OP Päävalmentaja</span>. I also write{" "}
-        <span lang="fi">Tekoälyn Huipulla</span>, one of the biggest AI
+        <a href="/uutiskirje/" hrefLang="fi" lang="fi" className="ink-underline">
+          Tekoälyn Huipulla
+        </a>
+        , one of the biggest AI
         newsletters in Finland.
       </>,
       "My approach to AI development is grounded in both technical expertise and a deep understanding of human psychology, ensuring technology serves humanity meaningfully.",
@@ -234,7 +237,7 @@ const en: Copy = {
       linkedin: { label: "LinkedIn", value: "Connect professionally" },
       instagram: { label: "Instagram", value: "Follow @tekoalyolli" },
       tiktok: { label: "TikTok", value: "Follow @tekoalyolli" },
-      newsletter: { label: "AI Newsletter", value: "One of the biggest AI newsletters in Finland" },
+      newsletter: { label: "AI Newsletter", value: "Subscribe for free (in Finnish)" },
       github: { label: "GitHub", value: "View my open source projects" },
     },
   },
@@ -301,8 +304,11 @@ const fi: Copy = {
         myös ollut mukana kehittämässä mielenterveyttä tukevia
         tekoälytyökaluja, kuten
         Sekasin-tekoälyapuria, Vanhemmuuden tekoälyapuria ja OP
-        Päävalmentajaa. Lisäksi kirjoitan Tekoälyn Huipulla -uutiskirjettä, joka
-        on Suomen suurimpia tekoälyuutiskirjeitä.
+        Päävalmentajaa. Lisäksi kirjoitan{" "}
+        <a href="/uutiskirje/" className="ink-underline">
+          Tekoälyn Huipulla -uutiskirjettä
+        </a>
+        , joka on Suomen suurimpia tekoälyuutiskirjeitä.
       </>,
       "Tekoälyä kehittäessäni nojaan sekä tekniseen osaamiseen että ihmismielen tuntemukseen. Tavoitteeni on, että teknologiasta on ihmisille aidosti hyötyä.",
     ],
@@ -405,7 +411,7 @@ const fi: Copy = {
       linkedin: { label: "LinkedIn", value: "Löydät minut LinkedInistä" },
       instagram: { label: "Instagram", value: "Seuraa @tekoalyolli" },
       tiktok: { label: "TikTok", value: "Seuraa @tekoalyolli" },
-      newsletter: { label: "Tekoälyn Huipulla", value: "Yksi Suomen suurimmista tekoälyuutiskirjeistä" },
+      newsletter: { label: "Tekoälyn Huipulla", value: "Tilaa ilmainen tekoälyuutiskirje" },
       github: { label: "GitHub", value: "Avoimen lähdekoodin projektini" },
     },
   },
@@ -485,7 +491,107 @@ export const course = {
   ],
   note: "Käytät Clauden työpöytäsovellusta. Osa ominaisuuksista, esimerkiksi Research ja ajastetut tehtävät, vaatii maksullisen Claude-tilauksen.",
   cta: "Haluatko mukaan ensimmäisten joukossa?",
+  link: { href: "/uutiskirje/", label: "Tekoälyn Huipulla -uutiskirje" },
   backToTop: "Sivun alkuun ↑",
+};
+
+/**
+ * The newsletter page at /uutiskirje/. The newsletter is in Finnish only, so
+ * this text has no English version and is not part of `Copy`. The facts come
+ * from the issues of 2026: three main stories, short news and one tip in each,
+ * about 1,000 words, on Sundays.
+ */
+export const newsletter = {
+  skip: "Siirry sisältöön",
+  home: "← Olli Airola",
+  name: "Tekoälyn Huipulla",
+  kicker: "Tekoälyn Huipulla -uutiskirje",
+  title: "Viikon tekoälyuutiset suomeksi",
+  lead: "Tekoälyn Huipulla on ilmainen suomenkielinen tekoälyuutiskirje. Saat viikon tärkeimmät uutiset ja yhden käytännön vinkin sähköpostiisi.",
+  body: (
+    <>
+      Olen Olli Airola, psykologi ja <span lang="en">AI Research Engineer</span>.
+      Olen kirjoittanut tätä uutiskirjettä vuodesta 2023, ja sillä on yli
+      2&nbsp;000 tilaajaa.
+    </>
+  ),
+  form: {
+    heading: "Tilaa ilmaiseksi",
+    help: (
+      <>
+        Kirjoita sähköpostiosoitteesi ja paina <span lang="en">Subscribe</span>.
+      </>
+    ),
+    frameTitle: "Uutiskirjeen tilauslomake (Substack)",
+    note: "Kirje lähetetään Substackin kautta. Voit perua tilauksen milloin tahansa.",
+    fallback: "Eikö lomake näy?",
+    fallbackLink: "Tilaa Substackissa",
+  },
+  insideHeading: "Mitä kirjeessä on",
+  inside: [
+    {
+      name: "Kolme pääuutista",
+      text: "Viikon isoimmat tapahtumat ja niiden merkitys. Usein mukana ovat OpenAI, Anthropic ja Google.",
+    },
+    { name: "Muut uutiset", text: "Loput viikon tapahtumista lyhyesti." },
+    {
+      name: "Viikon AI-vinkki",
+      text: "Käytännön ohje, esimerkiksi siitä, miten yhdistät Clauden sähköpostiisi ja kalenteriisi.",
+    },
+  ],
+  issuesHeading: "Poimintoja aiemmista kirjeistä",
+  tip: "Vinkki:",
+  archive: "Kaikki kirjeet",
+  faqHeading: "Usein kysyttyä",
+  faq: [
+    {
+      q: "Mikä Tekoälyn Huipulla -uutiskirje on?",
+      a: "Tekoälyn Huipulla on suomenkielinen uutiskirje, joka kertoo viikon tärkeimmät tekoälyuutiset ja antaa yhden käytännön vinkin. Se on ilmestynyt joulukuusta 2023 lähtien, ja sillä on yli 2\u00A0000 tilaajaa.",
+    },
+    {
+      q: "Kuka uutiskirjettä kirjoittaa?",
+      a: (
+        <>
+          Olli Airola eli TekoälyOlli. Hän on helsinkiläinen psykologi, joka
+          työskentelee tekoälyn parissa: Jollidossa{" "}
+          <span lang="en">CTO</span>:na ja Illusian Founder Officessa{" "}
+          <span lang="en">AI Research Engineerinä</span>.
+        </>
+      ),
+    },
+    {
+      q: "Kenelle kirje sopii?",
+      a: "Kaikille, jotka haluavat pysyä perillä tekoälyn kehityksestä ja oppia hyödyntämään sitä työssään ja arjessaan. Teknistä taustaa ei tarvita.",
+    },
+    {
+      q: "Maksaako uutiskirje jotain?",
+      a: "Ei. Tilaaminen ja lukeminen on ilmaista.",
+    },
+    {
+      q: "Milloin kirje ilmestyy?",
+      a: "Kerran viikossa, yleensä sunnuntaisin. Joskus kirje voi olla tauolla. Yhden kirjeen lukee noin viidessä minuutissa.",
+    },
+    {
+      q: "Miten perun tilauksen?",
+      a: "Jokaisen kirjeen lopussa on linkki, josta tilauksen voi perua.",
+    },
+  ] as { q: string; a: ReactNode }[],
+  cta: "Seuraava kirje sähköpostiisi?",
+  ctaButton: "Tilaa ilmaiseksi",
+  backToTop: "Sivun alkuun ↑",
+};
+
+/** The <head> texts of /uutiskirje/. */
+export const newsletterHead = {
+  url: "https://olliairola.com/uutiskirje/",
+  locale: "fi_FI",
+  title: "Tekoälyuutiskirje suomeksi | Tekoälyn Huipulla",
+  description:
+    "Viikon tärkeimmät tekoälyuutiset suomeksi ja yksi käytännön vinkki sähköpostiisi. Olli Airolan ilmaisella uutiskirjeellä on yli 2\u00A0000 tilaajaa.",
+  image: "https://olliairola.com/og-uutiskirje.png",
+  /** Servers of the sign-up form: the browser connects to them early. */
+  preconnect: ["https://tekoalyolli.substack.com", "https://substackcdn.com"],
+  imageAlt: "Viikon tekoälyuutiset suomeksi. Tekoälyn Huipulla, ilmainen uutiskirje.",
 };
 
 /** The 404 page: one page for both languages. */

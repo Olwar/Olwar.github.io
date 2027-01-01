@@ -218,6 +218,17 @@
     @apply bg-foreground text-background;
   }
 
+  /*
+   * Substack's sign-up form is blue and grey. The filter makes it ink on
+   * paper: the contrast sends each colour to black or white, the last two
+   * steps lift black to ink, and the multiply turns white into paper. Only
+   * the smooth edges of the letters stay between the two, as in all text.
+   */
+  .one-bit-frame {
+    filter: grayscale(1) brightness(0.62) contrast(10) invert(0.092) brightness(1.102);
+    mix-blend-mode: multiply;
+  }
+
   /* A row of dots: a dithered rule. */
   .dot-rule {
     height: 4px;
