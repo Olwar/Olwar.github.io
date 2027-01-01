@@ -30,7 +30,6 @@ const SignUp = () => (
       <iframe
         src={`${SUBSTACK}embed`}
         title={c.form.frameTitle}
-        sandbox="allow-forms allow-modals allow-same-origin allow-scripts"
         className="one-bit-frame mx-2 -mt-1 block h-[160px] w-[calc(100%-1rem)] max-w-[384px] border-0"
       />
       <p className="border-t border-foreground px-5 pt-4 leading-relaxed">{c.form.confirm}</p>
