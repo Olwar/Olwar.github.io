@@ -29,11 +29,10 @@ The owner's personal site. Vite + React + TypeScript + Tailwind, one page (`src/
 
 ### The newsletter page
 
-- The sign-up form is Substack's own embed (`https://tekoalyolli.substack.com/embed`), so sign-ups go to the Substack list. Its text is in English: Substack has no Finnish. Up to 160 px of height it shows the form only. `.one-bit-frame` makes it ink on paper: check it after a change, because Substack can change its colours.
-- **Do not add `allow-popups` to the `sandbox` of the embed.** On submit, Substack opens a new tab on `about:blank`, and a reader in an Android in-app browser was left there. Without it the form shows ✓ in its button. Keep `allow-modals`: Substack asks for an email confirmation in an alert. The legal links in the form do not open then, so the card has its own.
-- Test a sign-up with a mocked answer (`route` on `/api/v1/free`): a real one adds a subscriber.
-- Known limit: Substack's errors are in English. A long one does not fit the 160 px on a phone, and its "Did you mean ...?" for a mistyped address is cut off. The Finnish text below the form tells the reader to check the address and try again.
-- To see the embed in Playwright at 2x or 3x, start Chrome with `--disable-site-isolation-trials --disable-features=IsolateOrigins,site-per-process`. Without them the screenshot draws it in the wrong place; a real browser does not.
+- The form is ours and in Finnish. It opens `https://tekoalyolli.substack.com/subscribe?email=...` in the same tab, with the address filled in, and the reader presses Subscribe there. Substack has no Finnish and no public sign-up API. `utm_source=olliairola.com` shows these sign-ups in Substack's statistics.
+- **Do not go back to Substack's embed.** It opens a new tab that stayed blank in an app on Android, and with a `sandbox` against that tab the button did not work on the owner's phone.
+- A test sign-up must not reach Substack: mock `/api/v1/free` (`route` in Playwright), because a real one adds a subscriber. Test the normal answer and `requires_confirmation: true`.
+- Substack does not document the `email` parameter. Check that it still fills in the address when you change the form.
 - The issues it shows are a selection: `issues` in `site-data.ts`. The structured data and `llms.txt` read the same list. Put a new one at the top now and then, with facts from the issue itself.
 - The sign-up field must be on the first screen of a phone (390 x 664) and of a laptop (1440 x 780).
 - The share image is `public/og-uutiskirje.png` (1200 x 630).

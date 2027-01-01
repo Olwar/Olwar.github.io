@@ -10,57 +10,37 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" };
 const NewTab = () => <span className="sr-only"> {copy.fi.newTab}</span>;
 
 /**
- * Substack's own form, so each sign-up goes to the Substack list. Up to 160 px
- * of height it shows the form only; from 165 px it adds its title. Its text is
- * in English (Substack has no Finnish), so the Finnish help is around it. At
- * 384 px of width its field lines up with the text of the card.
- *
- * The sandbox has no `allow-popups` on purpose. On submit, Substack opens
- * about:blank in a new tab and sends it to its own page later. A reader in an
- * Android in-app browser was left on the blank tab. Without the new tab, the
- * form shows ✓ in its button, and `help` explains it. The sandbox also stops
- * the legal links in the form, so the card has its own. `allow-modals` lets
- * Substack say "confirm your email" (an alert).
+ * The field and the button are ours, in Finnish. The form opens Substack's
+ * subscribe page in the same tab, with the address filled in, and the reader
+ * confirms there. So each sign-up goes to the Substack list. It stays in one
+ * tab on purpose: Substack's embed opens a second one, which stayed blank in
+ * an app on Android.
  */
 const SignUp = () => (
   <div id="tilaa" className="dither-shadow max-w-xl scroll-mt-6">
-    <div className="ink-card pt-4">
-      <h2 className="px-5 text-[1.75rem]">{c.form.heading}</h2>
-      <p className="mt-1 px-5">{c.form.help}</p>
-      <iframe
-        src={`${SUBSTACK}embed`}
-        title={c.form.frameTitle}
-        className="one-bit-frame mx-2 -mt-1 block h-[160px] w-[calc(100%-1rem)] max-w-[384px] border-0"
-      />
-      <p className="border-t border-foreground px-5 pt-4 leading-relaxed">{c.form.confirm}</p>
-      <p className="px-5 pt-2 leading-relaxed">
-        {c.form.fallback}{" "}
-        <a
-          href={`${SUBSTACK}subscribe`}
-          {...newTab}
-          className="ink-underline inline-flex min-h-[44px] items-center"
-        >
-          {c.form.fallbackLink}
-          <NewTab />
-        </a>
-        .
-      </p>
-      <p className="border-t border-foreground px-5 pt-4 text-sm leading-relaxed">{c.form.note}</p>
-      <ul className="flex flex-wrap gap-x-5 px-5 pb-1 text-sm">
-        {c.form.legal.map((item) => (
-          <li key={item.link}>
-            <a
-              href={item.link}
-              {...newTab}
-              className="ink-underline inline-flex min-h-[44px] items-center"
-            >
-              {item.name}
-              <NewTab />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <form action={`${SUBSTACK}subscribe`} className="ink-card px-5 pb-5 pt-4">
+      <h2 className="text-[1.75rem]">{c.form.heading}</h2>
+      <label htmlFor="email" className="label mt-3 block">
+        {c.form.label}
+      </label>
+      <div className="mt-2 flex flex-col gap-3">
+        <input
+          id="email"
+          type="email"
+          name="email"
+          required
+          autoComplete="email"
+          className="min-h-[48px] w-full min-w-0 rounded-none border border-foreground bg-background px-4 text-lg text-foreground"
+        />
+        <button type="submit" className="ink-button">
+          {c.form.submit}
+        </button>
+      </div>
+      <input type="hidden" name="utm_source" value="olliairola.com" />
+      <p className="mt-4 leading-relaxed">{c.form.next}</p>
+      <p className="mt-2 leading-relaxed">{c.form.confirm}</p>
+      <p className="mt-2 text-sm leading-relaxed">{c.form.note}</p>
+    </form>
   </div>
 );
 

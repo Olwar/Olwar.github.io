@@ -79,8 +79,6 @@ function finnishPage(html, head, art) {
   html = swap(html, /(<meta property="og:type" content=")[^"]*/, "website");
   html = swap(html, /(<link rel="preload" href=")\/art\/ice\.webp/, `/art/${art}.webp`);
   html = swap(html, /(<link rel="preload" href=")\/art\/ice\.png/, `/art/${art}.png`);
-  for (const origin of head.preconnect ?? [])
-    html = swap(html, /(<link rel="canonical" href="[^"]*" \/>)/, `\n    <link rel="preconnect" href="${origin}" />`);
   if (head.image) {
     html = swap(html, /(<meta property="og:image" content=")[^"]*/, head.image);
     html = swap(html, /(<meta name="twitter:image" content=")[^"]*/, head.image);

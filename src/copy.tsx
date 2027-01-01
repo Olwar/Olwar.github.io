@@ -517,26 +517,17 @@ export const newsletter = {
   ),
   form: {
     heading: "Tilaa ilmaiseksi",
-    help: (
+    label: "Sähköpostiosoitteesi",
+    submit: "Jatka tilaukseen",
+    next: (
       <>
-        Kirjoita sähköpostiosoitteesi ja paina <span lang="en">Subscribe</span>. Kun
-        painikkeessa näkyy ✓, tilaus on vastaanotettu.
+        Viimeistele tilaus painamalla seuraavalla sivulla{" "}
+        ”<span lang="en">Subscribe</span>”. Osoitteesi on siellä jo valmiina.
       </>
     ),
-    frameTitle: "Uutiskirjeen tilauslomake (Substack)",
     confirm:
-      "Tarkista vielä, että osoite on oikein. Jos Substack pyytää sähköpostilla vahvistusta, tilaus alkaa vasta, kun avaat viestissä olevan linkin. Katso tarvittaessa myös roskapostikansiosta.",
-    fallback: "Jos ✓ ei tule näkyviin tai osoitteessa on virhe, lataa sivu uudelleen ja yritä uudestaan. Voit myös",
-    fallbackLink: "tilata Substackissa",
-    note: "Kirje lähetetään Substackin kautta. Voit perua tilauksen milloin tahansa. Tilaamalla hyväksyt Substackin ehdot:",
-    legal: [
-      { name: "Käyttöehdot", link: "https://substack.com/tos" },
-      { name: "Tietosuojakäytäntö", link: "https://substack.com/privacy" },
-      {
-        name: "Tietojen keruu",
-        link: "https://substack.com/ccpa#information-collection-notice-and-disclosures",
-      },
-    ],
+      "Jos Substack pyytää vahvistusta, tilaus alkaa vasta, kun avaat sähköpostiisi tulleen linkin. Katso tarvittaessa myös roskapostikansiosta. Muut Substackin ehdotukset, kuten jakamisen tai sovelluksen lataamisen, voit ohittaa.",
+    note: "Kirje lähetetään Substack-palvelun kautta. Voit perua tilauksen milloin tahansa.",
   },
   insideHeading: "Mitä kirjeessä on",
   inside: [
@@ -563,9 +554,9 @@ export const newsletter = {
       q: "Kuka uutiskirjettä kirjoittaa?",
       a: (
         <>
-          Olli Airola eli TekoälyOlli. Hän on helsinkiläinen psykologi, joka
-          työskentelee tekoälyn parissa: Jollidossa{" "}
-          <span lang="en">CTO</span>:na ja Illusian Founder Officessa{" "}
+          Olli Airola eli TekoälyOlli, helsinkiläinen psykologi
+          ja <span lang="en">AI engineer</span>. Hän on Jollidon{" "}
+          <span lang="en">CTO</span> ja työskentelee Illusian Founder Officessa{" "}
           <span lang="en">AI Research Engineerinä</span>.
         </>
       ),
@@ -600,8 +591,6 @@ export const newsletterHead = {
   description:
     "Viikon tärkeimmät tekoälyuutiset suomeksi ja yksi käytännön vinkki sähköpostiisi. Olli Airolan ilmaisella uutiskirjeellä on yli 2\u00A0000 tilaajaa.",
   image: "https://olliairola.com/og-uutiskirje.png",
-  /** Servers of the sign-up form: the browser connects to them early. */
-  preconnect: ["https://tekoalyolli.substack.com", "https://substackcdn.com"],
   imageAlt: "Viikon tekoälyuutiset suomeksi. Tekoälyn Huipulla, ilmainen uutiskirje.",
 };
 
