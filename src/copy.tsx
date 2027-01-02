@@ -51,7 +51,8 @@ export type ProjectKey =
   | "soar"
   | "polymarket"
   | "behaviourLab"
-  | "futurePrediction";
+  | "futurePrediction"
+  | "scienceCheck";
 export type ContactKey = "linkedin" | "instagram" | "tiktok" | "newsletter" | "github";
 
 export interface Copy {
@@ -223,6 +224,11 @@ const en: Copy = {
         title: "Future Prediction",
         description:
           "Claude, an AI model, predicts what happens in the next month, the next year, and the next 10 years. Each prediction has a chance in percent. On the date, the site shows if it came true.",
+      },
+      scienceCheck: {
+        title: "Science Check",
+        description:
+          "Claude, an AI model, checks if well-known depression papers match their own numbers. The site shows only the severe errors, with quotes from the papers.",
       },
     },
   },
@@ -397,6 +403,12 @@ const fi: Copy = {
         lang: "en",
         description:
           "Tekoälymalli Claude ennustaa, mitä tapahtuu seuraavan kuukauden, vuoden ja kymmenen vuoden aikana. Jokaiselle ennusteelle se antaa todennäköisyyden prosentteina. Kun määräpäivä koittaa, sivulta näkee, toteutuiko ennuste.",
+      },
+      scienceCheck: {
+        title: "Science Check",
+        lang: "en",
+        description:
+          "Tekoälymalli Claude etsii tunnetuista masennustutkimuksista kohtia, joissa teksti ja luvut ovat ristiriidassa. Sivulla on vain vakavia virheitä, ja jokaisesta on todisteena suora lainaus.",
       },
     },
   },

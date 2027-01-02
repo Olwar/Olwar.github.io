@@ -101,6 +101,14 @@ export const projects: Project[] = [
     role: "creator",
   },
   {
+    key: "scienceCheck",
+    link: "https://science.olliairola.com/",
+    logo: "science-check",
+    id: "https://science.olliairola.com/#site",
+    type: "CreativeWork",
+    role: "creator",
+  },
+  {
     key: "parenting",
     link: "https://mieli.fi/tukea-ja-apua/vanhemmuuden-tekoalyapuri/",
     logo: "mieli",
