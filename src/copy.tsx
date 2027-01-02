@@ -228,7 +228,7 @@ const en: Copy = {
       scienceCheck: {
         title: "Science Check",
         description:
-          "Claude, an AI model, checks if well-known depression papers match their own numbers. The site shows only the severe errors, with quotes from the papers.",
+          "Claude, an AI model, checks if the claims in depression papers match their own evidence. The site shows only the severe errors, with quotes from the papers.",
       },
     },
   },
@@ -408,7 +408,7 @@ const fi: Copy = {
         title: "Science Check",
         lang: "en",
         description:
-          "Tekoälymalli Claude etsii tunnetuista masennustutkimuksista kohtia, joissa teksti ja luvut ovat ristiriidassa. Sivulla on vain vakavia virheitä, ja jokaisesta on todisteena suora lainaus.",
+          "Tekoälymalli Claude etsii masennustutkimuksista väitteitä, joita tutkimuksen oma aineisto ei tue. Sivulla on vain vakavia virheitä, ja jokaisen kohdalla on todisteena suora lainaus.",
       },
     },
   },
